@@ -58,7 +58,6 @@
       color: var(--led-text-main) !important;
     }
 
-    /* Hiệu ứng bốc thăm 12 tranh */
     .draw-card {
       transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
@@ -84,7 +83,6 @@
       opacity: 0.55;
     }
 
-    /* Chế độ Sân khấu 16:9 cho Màn LED */
     body.stage-16x9 {
       overflow-x: hidden;
     }
@@ -112,7 +110,6 @@
 <body class="min-h-screen flex flex-col">
   <div class="brocade-border"></div>
 
-  <!-- HEADER SỰ KIỆN -->
   <header class="led-surface-box backdrop-blur-md border-b px-4 py-3 sticky top-0 z-40 shadow-xl">
     <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
       <div class="flex items-center gap-3.5">
@@ -126,12 +123,12 @@
             <span class="heading-font font-extrabold text-sm md:text-base text-white tracking-tight">
               PART 3: FINISH LINE <span class="text-amber-400">• VỀ ĐÍCH (40 ĐIỂM)</span>
             </span>
-            <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 text-[10px] font-bold uppercase tracking-wider">
-              QĐ 1226/QĐ-SGDĐT
+            <span id="header-level-pill" class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/50 text-amber-300 text-[10px] font-black uppercase tracking-wider">
+              BẢNG THPT (12 TRANH)
             </span>
           </div>
           <p class="text-[11px] text-slate-300">
-            Xem tranh tình huống & trả lời câu hỏi • Cuộc thi Học sinh Lào Cai giỏi tiếng Anh (2026–2027)
+            Mỗi cấp học (Tiểu học, THCS, THPT) có 01 bộ 12 tranh tình huống độc lập • QĐ 1226/QĐ-SGDĐT
           </p>
         </div>
       </div>
@@ -165,26 +162,25 @@
     </div>
   </header>
 
-  <!-- ==================== MÀN HÌNH ĐĂNG NHẬP PHẦN 3 ==================== -->
   <section id="login-screen" class="flex-1 flex items-center justify-center p-4 md:p-6">
     <div class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 glass-card rounded-3xl overflow-hidden shadow-2xl border border-slate-700/60">
       <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 via-indigo-950 to-rose-950/80 p-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-800">
         <div class="space-y-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
-            <i data-lucide="image" class="w-3.5 h-3.5"></i> Part 3: Finish Line • 12 Tranh Tình Huống
+            <i data-lucide="layers" class="w-3.5 h-3.5"></i> 3 Cấp Học • 3 Bộ Đề 12 Tranh Độc Lập
           </div>
           <h1 class="heading-font text-2xl md:text-3xl font-extrabold text-white leading-tight">
             Picture Situation &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400">Presentation</span>
           </h1>
           <p class="text-xs text-slate-300 leading-relaxed">
-            Hệ thống điều hành <strong>Phần 3: Về đích (40 điểm)</strong> chuẩn Quyết định 1226/QĐ-SGDĐT:
-            bốc thăm ngẫu nhiên 12 tranh không hoàn lại, trình chiếu ảnh + tình huống + 3 yêu cầu câu hỏi, đồng hồ kép <strong>01 phút chuẩn bị</strong> &amp; <strong>01 phút trình bày</strong> (báo hiệu ở giây thứ 10) và phiếu chấm điểm trực tuyến cho Ban Giám khảo.
+            Hệ thống tách riêng hoàn toàn <strong>03 bộ đề 12 tranh tình huống</strong>, danh sách đội thi và bảng điểm cho từng cấp học:
+            <strong>Tiểu học (12 tranh)</strong>, <strong>THCS (12 tranh)</strong> và <strong>THPT (12 tranh)</strong>.
           </p>
 
           <div class="pt-2 space-y-2">
             <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300/90">Truy cập nhanh (Dùng thử / Demo):</p>
             <button onclick="quickDemoLogin('ADMIN')" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs text-left flex items-center justify-between shadow-lg transition">
-              <span>🎙️ MC / Ban Tổ Chức (Bốc thăm, Nạp ảnh &amp; Điều giờ)</span>
+              <span>🎙️ MC / Ban Tổ Chức (Chọn Cấp học, Bốc thăm &amp; Nạp đề)</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
             <button onclick="quickDemoLogin('PROJECTOR')" class="w-full py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs text-left flex items-center justify-between shadow-lg transition">
@@ -204,11 +200,10 @@
 
         <div class="pt-5 text-[11px] text-slate-400 border-t border-white/10 mt-6 flex items-center justify-between">
           <span>Sở GD&amp;ĐT Tỉnh Lào Cai</span>
-          <span class="text-emerald-400 font-semibold">● 6 Chủ đề × 2 Tranh = 12 Tranh</span>
+          <span class="text-emerald-400 font-semibold">● 36 Tranh (3 Cấp × 12 Tranh)</span>
         </div>
       </div>
 
-      <!-- Cột phải: Đăng nhập chính thức -->
       <div class="lg:col-span-7 p-7 md:p-8 flex flex-col justify-center space-y-5 bg-slate-950/60">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Official Finish Line Portal</span>
@@ -252,10 +247,7 @@
     </div>
   </section>
 
-  <!-- ==================== KHU VỰC THI CHÍNH PHẦN 3 ==================== -->
   <main id="arena-screen" class="hidden max-w-7xl w-full mx-auto px-4 py-5 flex-1 space-y-5">
-
-    <!-- THANH CHỌN NHANH SÂN KHẤU 16:9 CHO LED & MC -->
     <div id="led-quick-bar" class="hidden glass-card rounded-xl px-4 py-2 flex flex-wrap items-center justify-between gap-3 text-xs">
       <div class="flex items-center gap-2 font-bold text-amber-300">
         <i data-lucide="monitor" class="w-4 h-4"></i>
@@ -266,50 +258,47 @@
           🖥️ Chế độ Sân Khấu 16:9 (Toàn màn hình)
         </button>
         <button onclick="openLedThemeModal()" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition">
-          🎨 Đổi màu nền &amp; cỡ chữ LED
+          🎨 Đổi màu nền LED
         </button>
       </div>
     </div>
 
-    <!-- ==================== BẢNG ĐIỀU KHIỂN DÀNH CHO MC / ADMIN ==================== -->
     <div id="admin-control-panel" class="hidden glass-card border-2 border-amber-500/60 rounded-2xl p-4 shadow-xl space-y-4">
-      <!-- Hàng 1: Chọn Cấp học, Quản lý Bộ 12 Tranh & Thứ tự 10 Đội -->
       <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
         <div class="flex flex-wrap items-center gap-2">
           <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-xs uppercase flex items-center gap-1">
-            <i data-lucide="sliders" class="w-3.5 h-3.5"></i> Điều Hành MC - Phần 3
+            <i data-lucide="sliders" class="w-3.5 h-3.5"></i> Bảng Thi:
           </span>
-          <select id="admin-level-select" onchange="adminChangeLevel()" class="rounded-lg bg-slate-900 border border-slate-700 px-3 py-1.5 text-xs font-bold text-amber-300">
-            <option value="THPT">Cấp THPT (Quan điểm • Lý giải • Giải pháp)</option>
-            <option value="THCS">Cấp THCS (Quan điểm • Lý giải • Giải pháp)</option>
-            <option value="TH">Cấp Tiểu học (Lựa chọn • Lý giải • Liên hệ bản thân)</option>
-          </select>
+          <div class="inline-flex rounded-xl bg-slate-950 p-1 border border-slate-700 gap-1">
+            <button onclick="adminSwitchLevel('TH')" id="btn-lvl-TH" class="px-3 py-1 rounded-lg text-xs font-black transition">Tiểu Học (12 Tranh)</button>
+            <button onclick="adminSwitchLevel('THCS')" id="btn-lvl-THCS" class="px-3 py-1 rounded-lg text-xs font-black transition">THCS (12 Tranh)</button>
+            <button onclick="adminSwitchLevel('THPT')" id="btn-lvl-THPT" class="px-3 py-1 rounded-lg text-xs font-black transition">THPT (12 Tranh)</button>
+          </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-2">
           <button onclick="openQuestionBankModal()" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white text-xs font-black flex items-center gap-1.5 shadow-md">
-            <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> Quản Lý Bộ 12 Tranh &amp; Câu Hỏi (Thêm Ảnh/Text)
+            <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> <span id="btn-manage-bank-label">Quản Lý 12 Tranh Cấp THPT</span>
           </button>
           <button onclick="openTeamsOrderModal()" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold flex items-center gap-1.5">
-            <i data-lucide="users" class="w-3.5 h-3.5"></i> Thứ Tự 10 Đội Thi
+            <i data-lucide="users" class="w-3.5 h-3.5"></i> DS Đội Thi Cấp Này
           </button>
           <button onclick="exportPart3JSON()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold flex items-center gap-1.5">
             <i data-lucide="download" class="w-3.5 h-3.5"></i> Xuất Đề JSON
           </button>
           <label class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
-            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Nạp JSON
-            <input type="file" accept=".json" onchange="importPart3JSON(event)" class="hidden">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Nạp Đề (.json / .lcsecure)
+            <input type="file" accept=".json,.lcsecure" onchange="importPart3File(event)" class="hidden">
           </label>
-          <button onclick="adminResetPart3()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-1.5">
-            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Phần 3
+          <button onclick="adminResetCurrentLevel()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Cấp Này
           </button>
         </div>
       </div>
 
-      <!-- Hàng 2: Chọn Đội thi đang lên sân khấu & Bốc thăm ngẫu nhiên 12 Tranh -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 bg-slate-950/85 p-3.5 rounded-xl border border-slate-800 items-center">
         <div class="lg:col-span-4 space-y-1.5">
-          <label class="block text-[11px] font-bold uppercase text-sky-400">Bước 1: Chọn Đội Thi Lên Sân Khấu (Theo thứ tự bốc thăm):</label>
+          <label class="block text-[11px] font-bold uppercase text-sky-400">Bước 1: Chọn Đội Thi Lên Sân Khấu:</label>
           <select id="admin-active-team-select" onchange="adminSelectActiveTeam()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-black text-white"></select>
         </div>
 
@@ -339,16 +328,14 @@
       </div>
     </div>
 
-    <!-- ==================== KHU VỰC SÂN KHẤU CHÍNH (8 CỘT TRÁI + 4 CỘT PHẢI) ==================== -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-
-      <!-- CỘT TRÁI (8 CỘT): MÀN CHIẾU BỐC THĂM 12 TRANH HOẶC TRÌNH CHIẾU TRANH & CÂU HỎI -->
       <div class="lg:col-span-8 space-y-5">
-
-        <!-- THANH TRẠNG THÁI ĐỘI THI & ĐỒNG HỒ ĐẾM NGƯỢC KÉP (CHUẨN BỊ 60s / TRÌNH BÀY 60s) -->
         <div id="stage-timer-card" class="glass-card border-2 rounded-2xl p-4 md:p-5 shadow-xl flex flex-wrap items-center justify-between gap-4">
           <div class="space-y-1">
             <div class="flex flex-wrap items-center gap-2">
+              <span id="stage-level-tag" class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-black text-xs uppercase tracking-wider">
+                CẤP THPT
+              </span>
               <span id="stage-phase-badge" class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider">
                 READY • SẴN SÀNG BỐC THĂM
               </span>
@@ -357,14 +344,13 @@
               </span>
             </div>
             <h2 id="stage-active-team-name" class="heading-font text-xl md:text-2xl font-black text-white pt-0.5">
-              Đội 01 - THPT Chuyên Lào Cai
+              Đội 01
             </h2>
             <p id="stage-phase-instruction" class="text-xs text-slate-300">
               MC mời đội thi lên sân khấu bốc thăm ngẫu nhiên 01 tranh trong bộ 12 tranh tình huống.
             </p>
           </div>
 
-          <!-- ĐỒNG HỒ ĐẾM NGƯỢC LỚN CHO SÂN KHẤU -->
           <div id="timer-box-container" class="flex items-center gap-3 bg-slate-950 px-5 py-3 rounded-2xl border-2 border-slate-700 shadow-inner">
             <div class="text-right">
               <span id="timer-phase-label" class="block text-[11px] font-black uppercase tracking-wider text-amber-400">THỜI GIAN</span>
@@ -374,14 +360,13 @@
           </div>
         </div>
 
-        <!-- MÀN HÌNH 1: BẢNG BỐC THĂM 12 TRANH NGẪU NHIÊN (HIỆN KHI CHƯA CHỌN TRANH HOẶC ĐANG BỐC THĂM) -->
         <div id="draw-board-panel" class="glass-card rounded-2xl p-5 shadow-xl space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
-              <h3 class="heading-font font-extrabold text-base text-white flex items-center gap-2">
-                <i data-lucide="layout-grid" class="w-5 h-5 text-amber-400"></i> BỘ 12 TRANH TÌNH HUỐNG (6 CHỦ ĐỀ × 2 TRANH)
+              <h3 id="draw-board-title" class="heading-font font-extrabold text-base text-white flex items-center gap-2">
+                <i data-lucide="layout-grid" class="w-5 h-5 text-amber-400"></i> BỘ 12 TRANH TÌNH HUỐNG - CẤP THPT (6 CHỦ ĐỀ × 2 TRANH)
               </h3>
-              <p class="text-xs text-slate-300 mt-0.5">Tranh đã bốc sẽ được đánh dấu và không đưa trở lại bộ đề.</p>
+              <p class="text-xs text-slate-300 mt-0.5">Mỗi cấp học có bộ 12 tranh độc lập. Tranh đã bốc không đưa trở lại bộ đề.</p>
             </div>
             <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
               Còn lại: <strong id="remaining-pics-count">12</strong> / 12 tranh
@@ -391,7 +376,6 @@
           <div id="draw-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
         </div>
 
-        <!-- MÀN HÌNH 2: TRÌNH CHIẾU TRANH + TÌNH HUỐNG + 3 YÊU CẦU CÂU HỎI (HIỆN TRONG SUỐT 1 PHÚT CHUẨN BỊ & 1 PHÚT TRÌNH BÀY) -->
         <div id="stage-presentation-panel" class="hidden glass-card rounded-2xl p-5 shadow-xl space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div class="flex items-center gap-2">
@@ -403,12 +387,10 @@
             </span>
           </div>
 
-          <!-- Khung Hình Ảnh Minh Họa Tình Huống -->
           <div class="led-surface-box rounded-2xl border p-3 flex flex-col items-center justify-center bg-slate-950/70">
             <img id="stage-picture-img" src="" alt="Situation Picture" class="max-h-[380px] w-auto rounded-xl object-contain shadow-2xl border border-slate-700/70" />
           </div>
 
-          <!-- Khung Nội Dung Tình Huống & Câu Hỏi Gồm 03 Yêu Cầu -->
           <div class="led-surface-box rounded-2xl border p-4 md:p-5 space-y-3">
             <div>
               <span class="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-sky-400 mb-1">
@@ -426,7 +408,6 @@
           </div>
         </div>
 
-        <!-- ==================== PHIẾU CHẤM ĐIỂM DÀNH RIÊNG CHO BAN GIÁM KHẢO ==================== -->
         <div id="judge-scoring-panel" class="hidden glass-card border-2 border-indigo-400/60 rounded-2xl p-5 shadow-2xl space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
             <div>
@@ -440,7 +421,6 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
-            <!-- Tiêu chí 1: Nội dung (15đ) -->
             <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-2">
               <div class="flex justify-between items-center">
                 <label class="text-xs font-extrabold text-sky-400">1. Nội dung &amp; Đáp ứng 3 yêu cầu</label>
@@ -451,7 +431,6 @@
                 class="w-full rounded-xl bg-slate-900 border-2 border-sky-500/60 px-3 py-2 text-lg mono font-black text-white text-center focus:outline-none focus:border-amber-400">
             </div>
 
-            <!-- Tiêu chí 2: Sử dụng tiếng Anh (15đ) -->
             <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-2">
               <div class="flex justify-between items-center">
                 <label class="text-xs font-extrabold text-amber-400">2. Khả năng sử dụng Tiếng Anh</label>
@@ -462,7 +441,6 @@
                 class="w-full rounded-xl bg-slate-900 border-2 border-amber-500/60 px-3 py-2 text-lg mono font-black text-white text-center focus:outline-none focus:border-amber-400">
             </div>
 
-            <!-- Tiêu chí 3: Trình bày & Phối hợp (10đ) -->
             <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-2">
               <div class="flex justify-between items-center">
                 <label class="text-xs font-extrabold text-emerald-400">3. Trình bày &amp; Phối hợp 2 HS</label>
@@ -483,11 +461,10 @@
         </div>
       </div>
 
-      <!-- CỘT PHẢI (4 CỘT): BẢNG ĐIỂM TỔNG HỢP PHẦN 3 (40 ĐIỂM) & THỂ LỆ -->
       <div class="lg:col-span-4 glass-card rounded-2xl p-5 shadow-xl space-y-4 sticky top-20">
         <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-          <h3 class="heading-font font-extrabold text-sm text-white flex items-center gap-2">
-            <i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i> BẢNG ĐIỂM PHẦN 3 (TB BGK)
+          <h3 id="scoreboard-title" class="heading-font font-extrabold text-sm text-white flex items-center gap-2">
+            <i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i> BẢNG ĐIỂM THPT (TB BGK)
           </h3>
           <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 text-[11px] font-bold">Max: 40 pts</span>
         </div>
@@ -498,68 +475,56 @@
           <p class="font-bold text-slate-200 flex items-center gap-1.5">
             <i data-lucide="book-open" class="w-3.5 h-3.5 text-amber-400"></i> Quy định &amp; Thang điểm Phần 3:
           </p>
-          <p>• Thời gian: <strong>01 phút chuẩn bị</strong> (ghi chú trên giấy BTC cấp) + <strong>01 phút trình bày</strong> (báo hiệu khi còn 10 giây).</p>
-          <p>• Yêu cầu: Cả 02 thí sinh trong đội cùng nói với thời lượng tương đương; dừng khi có hiệu lệnh hết giờ.</p>
-          <p>• Nội dung &amp; đáp ứng 3 yêu cầu: <strong class="text-sky-400">15 điểm</strong>.</p>
-          <p>• Khả năng sử dụng tiếng Anh: <strong class="text-amber-400">15 điểm</strong>.</p>
-          <p>• Kỹ năng trình bày &amp; phối hợp 2 thí sinh: <strong class="text-emerald-400">10 điểm</strong>.</p>
+          <p>• Mỗi cấp học (Tiểu học, THCS, THPT) sử dụng bộ 12 tranh độc lập.</p>
+          <p>• Thời gian: <strong>01 phút chuẩn bị</strong> + <strong>01 phút trình bày</strong> (báo hiệu khi còn 10 giây).</p>
+          <p>• Nội dung &amp; 3 yêu cầu: <strong class="text-sky-400">15đ</strong> | Tiếng Anh: <strong class="text-amber-400">15đ</strong> | Phối hợp 2 HS: <strong class="text-emerald-400">10đ</strong>.</p>
         </div>
       </div>
     </div>
   </main>
 
-  <!-- ==================== MODAL QUẢN LÝ BỘ 12 TRANH & CÂU HỎI (THÊM ẢNH + TEXT) ==================== -->
   <div id="question-bank-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-5xl w-full p-6 shadow-2xl space-y-4 my-6">
       <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
         <div>
-          <h3 class="font-extrabold text-base text-white flex items-center gap-2">
-            <i data-lucide="image-plus" class="w-5 h-5 text-amber-400"></i> Quản Lý Bộ 12 Tranh Tình Huống &amp; Câu Hỏi (Thêm Ảnh &amp; Text)
+          <h3 id="modal-bank-heading" class="font-extrabold text-base text-white flex items-center gap-2">
+            <i data-lucide="image-plus" class="w-5 h-5 text-amber-400"></i> Quản Lý Bộ 12 Tranh Tình Huống - Cấp THPT
           </h3>
           <p class="text-[11px] text-slate-400 mt-0.5">
-            Chuẩn Thể lệ: 06 nhóm chủ đề (Học tập, Quan hệ bạn bè, Gia đình, Xã hội, Văn hóa, Du lịch địa phương) × 02 tranh = 12 tranh. Hỗ trợ tải ảnh trực tiếp từ máy hoặc dán URL ảnh.
+            Bộ 12 tranh này chỉ áp dụng riêng cho cấp học đang chọn (không ảnh hưởng 2 cấp học còn lại).
           </p>
         </div>
         <button onclick="closeQuestionBankModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
-      <!-- Thanh chọn tranh 1 -> 12 + Nút thêm tranh mới -->
       <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950 p-3 rounded-xl border border-slate-800">
         <div id="modal-pic-tabs" class="flex flex-wrap gap-1.5"></div>
         <div class="flex items-center gap-2">
           <button onclick="addNewPictureItem()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1">
-            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Thêm Tranh Mới
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Thêm Tranh
           </button>
           <button onclick="deleteCurrentEditingPicture()" id="btn-delete-pic" class="px-3 py-1.5 rounded-lg bg-rose-900/80 hover:bg-rose-700 text-rose-200 text-xs font-bold flex items-center gap-1">
-            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Xóa Tranh Này
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Xóa Tranh
           </button>
         </div>
       </div>
 
-      <!-- Form chỉnh sửa chi tiết Tranh đang chọn (Ảnh + Chủ đề + Tình huống + Câu hỏi 3 yêu cầu) -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
-        <!-- Cột trái: Tải ảnh lên & Xem trước -->
         <div class="lg:col-span-5 space-y-3">
           <label class="block text-xs font-bold text-amber-300 uppercase">1. Hình Ảnh Minh Họa Tình Huống:</label>
-
-          <div class="rounded-xl border-2 border-dashed border-slate-700 bg-slate-900/90 p-3 flex flex-col items-center justify-center min-h-[210px] relative overflow-hidden">
+          <div class="rounded-xl border-2 border-dashed border-slate-700 bg-slate-900/90 p-3 flex flex-col items-center justify-center min-h-[210px]">
             <img id="edit-pic-preview" src="" alt="Preview" class="max-h-[195px] w-auto rounded-lg object-contain shadow-md" />
           </div>
-
-          <div class="flex flex-wrap items-center gap-2">
-            <label class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-black text-center cursor-pointer flex items-center justify-center gap-1.5 transition">
-              <i data-lucide="upload-cloud" class="w-4 h-4"></i> Tải Ảnh Từ Máy Tính (JPG/PNG)
-              <input type="file" accept="image/*" onchange="handlePictureFileUpload(event)" class="hidden">
-            </label>
-          </div>
-
+          <label class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-black text-center cursor-pointer flex items-center justify-center gap-1.5 transition">
+            <i data-lucide="upload-cloud" class="w-4 h-4"></i> Tải Ảnh Từ Máy Tính (JPG/PNG)
+            <input type="file" accept="image/*" onchange="handlePictureFileUpload(event)" class="hidden">
+          </label>
           <div>
             <label class="block text-[11px] text-slate-400 mb-1">Hoặc dán đường dẫn ảnh trực tuyến (URL):</label>
-            <input type="text" id="edit-pic-url" oninput="onEditPicUrlInput()" placeholder="https://..." class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-1.5 text-xs text-emerald-300 font-mono focus:outline-none focus:border-amber-400">
+            <input type="text" id="edit-pic-url" oninput="onEditPicUrlInput()" placeholder="https://..." class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-1.5 text-xs text-emerald-300 font-mono">
           </div>
         </div>
 
-        <!-- Cột phải: Chủ đề, Tình huống & Câu hỏi 3 yêu cầu -->
         <div class="lg:col-span-7 space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
@@ -575,38 +540,37 @@
             </div>
             <div>
               <label class="block text-xs font-bold text-slate-300 mb-1">Tên gọi / Mã thẻ tranh:</label>
-              <input type="text" id="edit-pic-title" oninput="syncCurrentEditingPicToBuffer()" placeholder="Ví dụ: Picture 01 - Sa Pa Homestay" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-bold text-white">
+              <input type="text" id="edit-pic-title" oninput="syncCurrentEditingPicToBuffer()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-bold text-white">
             </div>
           </div>
 
           <div>
             <label class="block text-xs font-bold text-emerald-400 mb-1">3. Nội Dung Tình Huống (Tiếng Anh - MC đọc 01 lần):</label>
-            <textarea id="edit-pic-situation" rows="3" oninput="syncCurrentEditingPicToBuffer()" placeholder="Describe the situation shown in the picture..." class="w-full rounded-xl bg-slate-900 border border-slate-700 p-2.5 text-xs text-white leading-relaxed focus:outline-none focus:border-emerald-400"></textarea>
+            <textarea id="edit-pic-situation" rows="3" oninput="syncCurrentEditingPicToBuffer()" class="w-full rounded-xl bg-slate-900 border border-slate-700 p-2.5 text-xs text-white leading-relaxed"></textarea>
           </div>
 
           <div>
             <label class="block text-xs font-bold text-amber-400 mb-1">4. Câu Hỏi Gồm 03 Yêu Cầu (Tiếng Anh):</label>
-            <textarea id="edit-pic-question" rows="4" oninput="syncCurrentEditingPicToBuffer()" placeholder="1. State your opinion / choice...&#10;2. Explain your reasons...&#10;3. Propose practical solutions / relate to yourself..." class="w-full rounded-xl bg-slate-900 border border-slate-700 p-2.5 text-xs text-amber-100 leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
+            <textarea id="edit-pic-question" rows="4" oninput="syncCurrentEditingPicToBuffer()" class="w-full rounded-xl bg-slate-900 border border-slate-700 p-2.5 text-xs text-amber-100 leading-relaxed"></textarea>
           </div>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
-        <button onclick="resetDefault12Pictures()" class="text-xs text-rose-400 hover:underline font-semibold">Khôi phục bộ 12 tranh mẫu mặc định</button>
+        <button onclick="resetDefault12PicturesForCurrentLevel()" class="text-xs text-rose-400 hover:underline font-semibold">Khôi phục bộ 12 tranh mẫu của cấp học này</button>
         <div class="flex gap-2">
           <button onclick="closeQuestionBankModal()" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-semibold text-slate-300">Đóng</button>
-          <button onclick="saveQuestionBankChanges()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow-lg">LƯU &amp; ĐỒNG BỘ BỘ TRANH LÊN HỆ THỐNG</button>
+          <button onclick="saveQuestionBankChanges()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow-lg">LƯU &amp; ĐỒNG BỘ BỘ 12 TRANH</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- MODAL CẬP NHẬT DANH SÁCH & THỨ TỰ 10 ĐỘI THI -->
   <div id="teams-order-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 my-8">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 class="font-extrabold text-base text-white flex items-center gap-2">
-          <i data-lucide="users" class="w-5 h-5 text-amber-400"></i> Danh Sách &amp; Thứ Tự Thi Đấu Của 10 Đội
+        <h3 id="teams-modal-title" class="font-extrabold text-base text-white flex items-center gap-2">
+          <i data-lucide="users" class="w-5 h-5 text-amber-400"></i> Danh Sách Đội Thi
         </h3>
         <button onclick="closeTeamsOrderModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
@@ -618,7 +582,6 @@
     </div>
   </div>
 
-  <!-- MODAL CẤU HÌNH FIREBASE -->
   <div id="firebase-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -627,7 +590,7 @@
         </h3>
         <button onclick="closeFirebaseModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <p class="text-xs text-slate-300">Dữ liệu Phần 3 được lưu ở nhánh riêng <code class="text-amber-300">finishline_laocai_2026_v1</code> nên không xung đột với Phần 2.</p>
+      <p class="text-xs text-slate-300">Dữ liệu Phần 3 được lưu ở nhánh riêng <code class="text-amber-300">finishline_laocai_2026_v2</code> với 3 kho dữ liệu độc lập cho Tiểu học, THCS và THPT.</p>
       <div>
         <label class="block text-xs font-bold text-slate-300 mb-1">Firebase Database URL:</label>
         <input type="text" id="input-firebase-url" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-xs font-mono text-emerald-300">
@@ -642,7 +605,6 @@
     </div>
   </div>
 
-  <!-- MODAL TÙY CHỈNH MÀU SẮC MÀN LED -->
   <div id="led-theme-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-800 pb-3">
@@ -676,23 +638,18 @@
   </div>
 
   <script>
-    // ==================== CẤU HÌNH FIREBASE & PHÂN QUYỀN ====================
     const DEFAULT_FIREBASE_URL = 'https://hsgenglish-a2c68-default-rtdb.asia-southeast1.firebasedatabase.app';
-    const DB_ROOT_PATH = 'finishline_laocai_2026_v1';
+    const DB_ROOT_PATH = 'finishline_laocai_2026_v2';
+
+    const LEVEL_NAMES = { TH: 'Tiểu Học', THCS: 'THCS', THPT: 'THPT' };
 
     const ROLE_PINS = {
-      ADMIN: 'btc2026',
-      PROJECTOR: 'led2026',
-      TEAM_VIEW: 'doi2026',
-      JUDGE_1: 'gk01',
-      JUDGE_2: 'gk02',
-      JUDGE_3: 'gk03',
-      JUDGE_4: 'gk04',
-      JUDGE_5: 'gk05'
+      ADMIN: 'btc2026', PROJECTOR: 'led2026', TEAM_VIEW: 'doi2026',
+      JUDGE_1: 'gk01', JUDGE_2: 'gk02', JUDGE_3: 'gk03', JUDGE_4: 'gk04', JUDGE_5: 'gk05'
     };
 
-    // Tạo ảnh minh họa SVG sắc nét mặc định cho 12 tranh (khi chưa upload ảnh thật)
-    function makeIllustrationSvg(num, title, subtitle, bg1, bg2) {
+    function makeIllustrationSvg(level, num, title, subtitle, bg1, bg2) {
+      const lvlBadge = level === 'TH' ? 'PRIMARY • TIỂU HỌC' : (level === 'THCS' ? 'LOWER SEC • THCS' : 'UPPER SEC • THPT');
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
         <defs>
           <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
@@ -703,124 +660,175 @@
         <rect width="800" height="450" rx="24" fill="url(#g)"/>
         <circle cx="680" cy="95" r="55" fill="#fde047" fill-opacity="0.25"/>
         <path d="M0 360 L190 210 L350 320 L530 160 L800 370 L800 450 L0 450 Z" fill="#0f172a" fill-opacity="0.35"/>
-        <rect x="44" y="40" width="160" height="38" rx="19" fill="#0f172a" fill-opacity="0.65"/>
-        <text x="124" y="65" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#fde047" text-anchor="middle">PICTURE #${String(num).padStart(2, '0')}</text>
-        <text x="400" y="215" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle">${title}</text>
-        <text x="400" y="260" font-family="Arial, sans-serif" font-size="20" fill="#e2e8f0" text-anchor="middle">${subtitle}</text>
-        <text x="400" y="410" font-family="Arial, sans-serif" font-size="14" fill="#cbd5e1" text-anchor="middle">(Ban Tổ Chức có thể thay thế bằng ảnh thật của tình huống trong mục Quản Lý Bộ 12 Tranh)</text>
+        <rect x="44" y="40" width="290" height="38" rx="19" fill="#0f172a" fill-opacity="0.72"/>
+        <text x="189" y="65" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#fde047" text-anchor="middle">${lvlBadge} • #${String(num).padStart(2, '0')}</text>
+        <text x="400" y="215" font-family="Arial, sans-serif" font-size="33" font-weight="bold" fill="#ffffff" text-anchor="middle">${title}</text>
+        <text x="400" y="260" font-family="Arial, sans-serif" font-size="19" fill="#e2e8f0" text-anchor="middle">${subtitle}</text>
+        <text x="400" y="410" font-family="Arial, sans-serif" font-size="14" fill="#cbd5e1" text-anchor="middle">(Ban Tổ Chức có thể nạp ảnh thật của cấp ${LEVEL_NAMES[level]} trong Quản Lý 12 Tranh)</text>
       </svg>`;
       return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
     }
 
-    // Bộ 12 tranh tình huống mẫu chuẩn 6 chủ đề x 2 tranh theo Thể lệ QĐ 1226
-    function createDefault12Pictures() {
-      const items = [
-        {
-          id: 1, topic: 'Study & School Life (Học tập)', title: 'Picture 01 - AI Tools in Learning',
-          imageUrl: makeIllustrationSvg(1, 'AI Tools & Self-Study', 'Study & School Life • Theme 01', '#1e3a8a', '#0f766e'),
-          situation: 'Many high school students nowadays rely heavily on AI chatbots to complete their English essays and homework instead of thinking independently.',
-          question: '1. State your opinion on students using AI tools for school assignments.\n2. Explain the reasons for your viewpoint.\n3. Propose practical solutions for students to use AI responsibly in learning.'
-        },
-        {
-          id: 2, topic: 'Study & School Life (Học tập)', title: 'Picture 02 - English Speaking Club',
-          imageUrl: makeIllustrationSvg(2, 'School English Club', 'Study & School Life • Theme 01', '#1d4ed8', '#4338ca'),
-          situation: 'Some students feel shy and afraid of making grammar mistakes, so they rarely speak English during group discussions or extracurricular clubs.',
-          question: '1. Share your viewpoint on overcoming the fear of speaking English.\n2. Explain why confidence matters more than perfection in communication.\n3. Suggest practical ways schools and students can make English practice more engaging.'
-        },
-        {
-          id: 3, topic: 'Friendship & Peer Relations (Quan hệ bạn bè)', title: 'Picture 03 - Cyberbullying Among Teens',
-          imageUrl: makeIllustrationSvg(3, 'Kindness Online & Offline', 'Friendship & Peer Relations • Theme 02', '#7e22ce', '#be123c'),
-          situation: 'A classmate is being mocked in a group chat on social media because of their highland accent and traditional outfit.',
-          question: '1. Express your viewpoint on cyberbullying and peer discrimination.\n2. Explain the negative impacts of such behavior on students.\n3. Propose specific actions you and your friends can take to support the classmate.'
-        },
-        {
-          id: 4, topic: 'Friendship & Peer Relations (Quan hệ bạn bè)', title: 'Picture 04 - Peer Pressure',
-          imageUrl: makeIllustrationSvg(4, 'Positive Peer Support', 'Friendship & Peer Relations • Theme 02', '#6d28d9', '#0369a1'),
-          situation: 'A group of close friends invites you to skip an afternoon review class to play online games at an internet cafe before the provincial exam.',
-          question: '1. State your stance on how to handle negative peer pressure.\n2. Explain the consequences of prioritizing short-term fun over academic goals.\n3. Suggest ways to say "no" politely while keeping good friendships.'
-        },
-        {
-          id: 5, topic: 'Family Life (Gia đình)', title: 'Picture 05 - Smartphones at Dinner',
-          imageUrl: makeIllustrationSvg(5, 'Quality Family Time', 'Family Life • Theme 03', '#b45309', '#991b1b'),
-          situation: 'During family meals, parents and children are all looking at their own smartphones instead of talking and sharing about their day.',
-          question: '1. Give your opinion on the use of digital devices during family time.\n2. Explain why face-to-face family communication is essential.\n3. Propose practical habits to strengthen family bonds in the digital age.'
-        },
-        {
-          id: 6, topic: 'Family Life (Gia đình)', title: 'Picture 06 - Generation Gap',
-          imageUrl: makeIllustrationSvg(6, 'Bridging Generation Gap', 'Family Life • Theme 03', '#c2410c', '#1e40af'),
-          situation: 'Parents want their child to choose a traditional career path, while the student is passionate about creative arts and tourism promotion.',
-          question: '1. Share your viewpoint on career choices between parents and teenagers.\n2. Explain the reasons behind this generation gap.\n3. Propose effective ways for children and parents to reach mutual understanding.'
-        },
-        {
-          id: 7, topic: 'Social Issues & Community (Xã hội)', title: 'Picture 07 - Plastic Waste in Highlands',
-          imageUrl: makeIllustrationSvg(7, 'Green & Clean Community', 'Social Issues & Community • Theme 04', '#065f46', '#0e7490'),
-          situation: 'After a crowded weekend festival in a highland town, plastic bottles and food wrappers are left scattered along streets and streams.',
-          question: '1. Express your viewpoint on littering at public events.\n2. Explain how plastic pollution harms local communities and ecosystems.\n3. Propose practical solutions for youth to promote green habits.'
-        },
-        {
-          id: 8, topic: 'Social Issues & Community (Xã hội)', title: 'Picture 08 - Youth Volunteering',
-          imageUrl: makeIllustrationSvg(8, 'Youth Community Service', 'Social Issues & Community • Theme 04', '#047857', '#1d4ed8'),
-          situation: 'High school students organize weekend classes to teach basic English and digital skills to children in remote mountainous villages.',
-          question: '1. State your opinion on student volunteer activities.\n2. Explain the benefits of volunteering for both the community and students.\n3. Suggest ideas to sustain meaningful youth volunteer projects in Lao Cai.'
-        },
-        {
-          id: 9, topic: 'Cultural Heritage & Arts (Văn hóa)', title: 'Picture 09 - Preserving Brocade & Khen',
-          imageUrl: makeIllustrationSvg(9, 'Ethnic Cultural Heritage', 'Cultural Heritage & Arts • Theme 05', '#be123c', '#b45309'),
-          situation: 'Fewer young people today know how to weave traditional brocade or play folk musical instruments of ethnic groups in Lao Cai.',
-          question: '1. Share your viewpoint on preserving traditional ethnic arts among youth.\n2. Explain why cultural identity is a priceless asset in modern society.\n3. Propose creative ways to bring traditional arts closer to young people.'
-        },
-        {
-          id: 10, topic: 'Cultural Heritage & Arts (Văn hóa)', title: 'Picture 10 - Cultural Exchange',
-          imageUrl: makeIllustrationSvg(10, 'Culture to the World', 'Cultural Heritage & Arts • Theme 05', '#9f1239', '#4338ca'),
-          situation: 'Students create short bilingual videos introducing traditional festivals and folk dances of Lao Cai on international social platforms.',
-          question: '1. State your opinion on promoting local culture through digital media.\n2. Explain how English helps share local heritage with international friends.\n3. Propose ideas to make cultural promotion content authentic and attractive.'
-        },
-        {
-          id: 11, topic: 'Local Tourism & Lao Cai (Du lịch địa phương)', title: 'Picture 11 - Sustainable Tourism in Sa Pa',
-          imageUrl: makeIllustrationSvg(11, 'Sustainable Tourism', 'Local Tourism & Lao Cai • Theme 06', '#0f766e', '#1e3a8a'),
-          situation: 'Rapid tourism growth in Sa Pa brings economic benefits, yet it also creates traffic congestion and pressure on natural landscapes.',
-          question: '1. Express your viewpoint on balancing tourism development and environmental protection.\n2. Explain why sustainable tourism is vital for Lao Cai\'s future.\n3. Propose solutions for tourists and local residents to protect tourist destinations.'
-        },
-        {
-          id: 12, topic: 'Local Tourism & Lao Cai (Du lịch địa phương)', title: 'Picture 12 - Young Tourism Ambassadors',
-          imageUrl: makeIllustrationSvg(12, 'Lao Cai Youth Ambassadors', 'Local Tourism & Lao Cai • Theme 06', '#0369a1', '#065f46'),
-          situation: 'International visitors in Bac Ha market want to learn about local cuisine and customs, but many local vendors cannot communicate in English.',
-          question: '1. State your viewpoint on the role of local youth as tourism ambassadors.\n2. Explain how friendly communication enhances visitors\' experiences.\n3. Propose practical initiatives where students can assist international tourists.'
-        }
+    function createDefault12PicturesForLevel(level) {
+      if (level === 'TH') {
+        const thData = [
+          { topic: 'Study & School Life (Học tập)', title: 'Primary #01 - Reading Books vs Watching TV', bg1: '#0284c7', bg2: '#0f766e',
+            sit: 'In the afternoon after school, Nam can either read an English picture book in the library or watch cartoons on TV.',
+            q: '1. Which activity would you choose?\n2. Explain why you make that choice.\n3. Tell us what you usually do after school to practice English.' },
+          { topic: 'Study & School Life (Học tập)', title: 'Primary #02 - Helping a New Classmate', bg1: '#2563eb', bg2: '#4f46e5',
+            sit: 'A new student from a mountainous village just joined your class and feels shy during English speaking games.',
+            q: '1. What would you choose to do to help your new friend?\n2. Explain why your action is helpful.\n3. Share a time when you helped a friend at school.' },
+          { topic: 'Friendship & Peer Relations (Quan hệ bạn bè)', title: 'Primary #03 - Sharing Toys and School Things', bg1: '#7c3aed', bg2: '#db2777',
+            sit: 'Your deskmate forgot their colored pencils during an art and English poster activity in class.',
+            q: '1. State your choice in this situation.\n2. Explain why sharing with friends is important.\n3. Tell us about a good friend in your class.' },
+          { topic: 'Friendship & Peer Relations (Quan hệ bạn bè)', title: 'Primary #04 - Playing Outdoors Together', bg1: '#6d28d9', bg2: '#0369a1',
+            sit: 'At break time, some friends invite you to play traditional jump rope in the schoolyard instead of sitting alone.',
+            q: '1. What is your choice?\n2. Explain the benefits of playing traditional games with friends.\n3. What is your favorite game at break time?' },
+          { topic: 'Family Life (Gia đình)', title: 'Primary #05 - Helping Parents with Housework', bg1: '#d97706', bg2: '#b91c1c',
+            sit: 'On Sunday morning, your parents are busy cleaning the house and cooking lunch for the whole family.',
+            q: '1. Which housework task would you choose to do?\n2. Explain why children should help their parents at home.\n3. What do you often do to help your family?' },
+          { topic: 'Family Life (Gia đình)', title: 'Primary #06 - Birthday Gift for Grandparents', bg1: '#ea580c', bg2: '#1d4ed8',
+            sit: 'Next weekend is your grandmother\'s birthday, and you want to prepare a meaningful gift for her.',
+            q: '1. Choose between making a handmade card or singing an English song for her.\n2. Explain why she would love your choice.\n3. Tell us something special about your grandparents.' },
+          { topic: 'Social Issues & Community (Xã hội)', title: 'Primary #07 - Keeping Our School Green', bg1: '#059669', bg2: '#0891b2',
+            sit: 'Your school is organizing a "Green Saturday" to plant flowers and clean up the school garden.',
+            q: '1. Would you choose to plant trees or collect plastic bottles?\n2. Explain why protecting the environment is important.\n3. What do you do every day to keep your school clean?' },
+          { topic: 'Social Issues & Community (Xã hội)', title: 'Primary #08 - Traffic Safety on the Way to School', bg1: '#047857', bg2: '#1e40af',
+            sit: 'Your parents take you to school by motorbike every morning along a busy street in Lao Cai.',
+            q: '1. What must you choose to wear and do to stay safe?\n2. Explain why following traffic rules keeps everyone safe.\n3. How do you go to school every day?' },
+          { topic: 'Cultural Heritage & Arts (Văn hóa)', title: 'Primary #09 - Traditional Costumes on Festival Day', bg1: '#e11d48', bg2: '#d97706',
+            sit: 'On the school\'s Cultural Festival Day, students are encouraged to wear traditional costumes of ethnic groups in Lao Cai.',
+            q: '1. Which traditional costume or performance would you choose to introduce?\n2. Explain why you feel proud of our local culture.\n3. Have you ever joined a traditional festival in Lao Cai?' },
+          { topic: 'Cultural Heritage & Arts (Văn hóa)', title: 'Primary #10 - Tet Holiday Traditions', bg1: '#be123c', bg2: '#4338ca',
+            sit: 'During Tet holiday, your family prepares banh chung and decorates the house with peach blossoms.',
+            q: '1. Which Tet activity do you like best?\n2. Explain why that activity makes you happy.\n3. Tell us how your family celebrates Tet.' },
+          { topic: 'Local Tourism & Lao Cai (Du lịch địa phương)', title: 'Primary #11 - Welcoming Visitors to Sa Pa', bg1: '#0d9488', bg2: '#1d4ed8',
+            sit: 'A foreign tourist stops near your school and asks you with a smile: "Hello! Where can I try local food in Lao Cai?"',
+            q: '1. Which local dish would you choose to recommend?\n2. Explain why visitors will enjoy that food.\n3. How do you feel when speaking English with foreign visitors?' },
+          { topic: 'Local Tourism & Lao Cai (Du lịch địa phương)', title: 'Primary #12 - A Weekend Trip in Lao Cai', bg1: '#0284c7', bg2: '#059669',
+            sit: 'Your family plans a one-day trip to either Sa Pa or Bac Ha Market this weekend.',
+            q: '1. Which place would you choose to visit?\n2. Explain what makes that place interesting.\n3. Share your favorite travel memory in Lao Cai.' }
+        ];
+        return thData.map((d, i) => ({
+          id: i + 1, topic: d.topic, title: d.title,
+          imageUrl: makeIllustrationSvg('TH', i + 1, d.title.split(' - ')[1], d.topic.split('(')[0].trim(), d.bg1, d.bg2),
+          situation: d.sit, question: d.q, usedByTeam: null
+        }));
+      }
+
+      if (level === 'THCS') {
+        const thcsData = [
+          { topic: 'Study & School Life (Học tập)', title: 'THCS #01 - Online Learning vs Classroom Learning', bg1: '#1e40af', bg2: '#0f766e',
+            sit: 'Many secondary students spend hours watching online English videos at home, while some prefer practicing directly in school clubs.',
+            q: '1. State your viewpoint on combining online resources with school clubs.\n2. Explain the benefits of active practice in English.\n3. Propose practical ways for secondary students to improve speaking skills.' },
+          { topic: 'Study & School Life (Học tập)', title: 'THCS #02 - Exam Stress Management', bg1: '#1d4ed8', bg2: '#4338ca',
+            sit: 'Before important exams, many 9th graders stay up very late studying and feel exhausted the next morning.',
+            q: '1. Express your viewpoint on staying up late to study before exams.\n2. Explain how lack of sleep affects students\' health and performance.\n3. Propose healthy study habits for secondary school students.' },
+          { topic: 'Friendship & Peer Relations (Quan hệ bạn bè)', title: 'THCS #03 - Social Media & Real Friendships', bg1: '#7e22ce', bg2: '#be123c',
+            sit: 'Two close classmates had a misunderstanding on social media and stopped talking to each other at school.',
+            q: '1. State your viewpoint on resolving conflicts on social media.\n2. Explain why face-to-face communication is better for friendship.\n3. Propose practical steps to help classmates rebuild trust.' },
+          { topic: 'Friendship & Peer Relations (Quan hệ bạn bè)', title: 'THCS #04 - Teamwork in Group Projects', bg1: '#6d28d9', bg2: '#0369a1',
+            sit: 'In a group presentation, one member does all the work while others spend time chatting.',
+            q: '1. Share your viewpoint on fairness and responsibility in teamwork.\n2. Explain why cooperation is key to a successful project.\n3. Suggest solutions to encourage every member to contribute.' },
+          { topic: 'Family Life (Gia đình)', title: 'THCS #05 - Teenagers & Screen Time at Home', bg1: '#b45309', bg2: '#991b1b',
+            sit: 'After finishing homework, many teenagers spend 3 to 4 hours scrolling short videos instead of talking with family members.',
+            q: '1. Give your viewpoint on teenagers\' screen time at home.\n2. Explain how excessive phone use weakens family relationships.\n3. Propose practical ways to balance entertainment and family time.' },
+          { topic: 'Family Life (Gia đình)', title: 'THCS #06 - Sharing Family Traditions', bg1: '#c2410c', bg2: '#1e40af',
+            sit: 'Grandparents want to teach teenagers how to cook traditional dishes, but some teens think it takes too much time.',
+            q: '1. State your viewpoint on learning traditional family skills.\n2. Explain the value of preserving family traditions.\n3. Suggest fun ways for teenagers to learn from older generations.' },
+          { topic: 'Social Issues & Community (Xã hội)', title: 'THCS #07 - School Yard Without Plastic', bg1: '#065f46', bg2: '#0e7490',
+            sit: 'Single-use plastic cups and snack bags are still commonly used by students during break time at school.',
+            q: '1. Express your viewpoint on reducing single-use plastics in schools.\n2. Explain how plastic waste harms the local environment.\n3. Propose practical green initiatives for secondary school students.' },
+          { topic: 'Social Issues & Community (Xã hội)', title: 'THCS #08 - Helping Disadvantaged Peers', bg1: '#047857', bg2: '#1d4ed8',
+            sit: 'Students in your school launch a campaign to donate warm clothes and English books to friends in remote highland communes.',
+            q: '1. State your viewpoint on student charity campaigns.\n2. Explain the positive impact of sharing within the community.\n3. Propose creative ideas to make school charity activities more effective.' },
+          { topic: 'Cultural Heritage & Arts (Văn hóa)', title: 'THCS #09 - Folk Music & Dance in Schools', bg1: '#be123c', bg2: '#b45309',
+            sit: 'Your school plans to include traditional Xoe dance and bamboo flute performances in extracurricular music lessons.',
+            q: '1. Share your viewpoint on bringing folk arts into secondary schools.\n2. Explain why young people should understand local cultural heritage.\n3. Propose ways to make traditional arts appealing to teenagers.' },
+          { topic: 'Cultural Heritage & Arts (Văn hóa)', title: 'THCS #10 - Respecting Cultural Diversity', bg1: '#9f1239', bg2: '#4338ca',
+            sit: 'Lao Cai is home to many ethnic groups with unique languages, customs, and festivals.',
+            q: '1. State your viewpoint on cultural diversity in our province.\n2. Explain how mutual respect strengthens community solidarity.\n3. Suggest activities where students can learn about different ethnic cultures.' },
+          { topic: 'Local Tourism & Lao Cai (Du lịch địa phương)', title: 'THCS #11 - Keeping Tourist Spots Clean', bg1: '#0f766e', bg2: '#1e3a8a',
+            sit: 'Some visitors write their names on rocks or leave trash at scenic viewpoints in Sa Pa and Y Ty.',
+            q: '1. Express your viewpoint on protecting natural landscapes at tourist sites.\n2. Explain how irresponsible behavior damages local tourism.\n3. Propose practical solutions to raise awareness among visitors and locals.' },
+          { topic: 'Local Tourism & Lao Cai (Du lịch địa phương)', title: 'THCS #12 - Introducing Lao Cai Specialties', bg1: '#0369a1', bg2: '#065f46',
+            sit: 'Your school is hosting an online cultural exchange with secondary students from another country.',
+            q: '1. State your viewpoint on introducing local specialties and scenery in English.\n2. Explain how youth can contribute to local tourism promotion.\n3. Propose an engaging presentation idea about Lao Cai for international friends.' }
+        ];
+        return thcsData.map((d, i) => ({
+          id: i + 1, topic: d.topic, title: d.title,
+          imageUrl: makeIllustrationSvg('THCS', i + 1, d.title.split(' - ')[1], d.topic.split('(')[0].trim(), d.bg1, d.bg2),
+          situation: d.sit, question: d.q, usedByTeam: null
+        }));
+      }
+
+      const thptData = [
+        { topic: 'Study & School Life (Học tập)', title: 'THPT #01 - AI Tools in Academic Writing', bg1: '#1e3a8a', bg2: '#0f766e',
+          sit: 'Many high school students rely heavily on AI chatbots to draft their English essays instead of developing critical thinking.',
+          q: '1. State your viewpoint on using AI tools in high school learning.\n2. Explain the potential risks and benefits of AI for students.\n3. Propose practical guidelines for ethical and effective AI use in education.' },
+        { topic: 'Study & School Life (Học tập)', title: 'THPT #02 - English as a Global Bridge', bg1: '#1d4ed8', bg2: '#4338ca',
+          sit: 'Some students focus solely on grammar tests and neglect real-life communication and debate skills in English.',
+          q: '1. Express your viewpoint on balancing exam preparation with communicative competence.\n2. Explain why fluency and critical thinking matter in higher education.\n3. Propose practical reforms for high school English clubs.' },
+        { topic: 'Friendship & Peer Relations (Quan hệ bạn bè)', title: 'THPT #03 - Cyberbullying & Digital Empathy', bg1: '#7e22ce', bg2: '#be123c',
+          sit: 'A student is mocked in an online forum because of their regional accent and traditional attire.',
+          q: '1. Express your viewpoint on cyberbullying and cultural prejudice among youth.\n2. Explain the psychological impacts of online harassment.\n3. Propose concrete actions schools and students can take to build a safe digital environment.' },
+        { topic: 'Friendship & Peer Relations (Quan hệ bạn bè)', title: 'THPT #04 - Positive Peer Influence', bg1: '#6d28d9', bg2: '#0369a1',
+          sit: 'High school seniors often face peer pressure regarding career choices, lifestyle, and academic competition.',
+          q: '1. State your viewpoint on handling peer pressure in high school.\n2. Explain how healthy friendships inspire personal growth.\n3. Propose strategies for teenagers to stay true to their values.' },
+        { topic: 'Family Life (Gia đình)', title: 'THPT #05 - Digital Disconnect at Family Meals', bg1: '#b45309', bg2: '#991b1b',
+          sit: 'During family dinners, both parents and teenagers are absorbed in their smartphones instead of sharing daily stories.',
+          q: '1. Give your viewpoint on digital distractions within modern families.\n2. Explain why meaningful family dialogue is irreplaceable.\n3. Propose practical habits to strengthen family bonds in the digital era.' },
+        { topic: 'Family Life (Gia đình)', title: 'THPT #06 - Career Orientation & Generation Gap', bg1: '#c2410c', bg2: '#1e40af',
+          sit: 'Parents expect their child to pursue a conventional profession, whereas the student aspires to innovate in sustainable tourism and digital media.',
+          q: '1. Share your viewpoint on resolving career disagreements between parents and teens.\n2. Explain the root causes of this generation gap.\n3. Propose constructive ways for students to gain parental support.' },
+        { topic: 'Social Issues & Community (Xã hội)', title: 'THPT #07 - Zero-Waste Highland Festivals', bg1: '#065f46', bg2: '#0e7490',
+          sit: 'After crowded weekend festivals in highland towns, single-use plastic waste often pollutes local streams and valleys.',
+          q: '1. Express your viewpoint on environmental responsibility at public events.\n2. Explain how plastic pollution threatens highland ecosystems.\n3. Propose actionable youth-led solutions for green community events.' },
+        { topic: 'Social Issues & Community (Xã hội)', title: 'THPT #08 - Youth Digital Volunteering', bg1: '#047857', bg2: '#1d4ed8',
+          sit: 'High school volunteers travel to remote border villages to teach English and digital literacy to disadvantaged children.',
+          q: '1. State your viewpoint on youth volunteerism in mountainous provinces.\n2. Explain how volunteering shapes young citizens\' character.\n3. Propose sustainable models to maintain long-term educational support.' },
+        { topic: 'Cultural Heritage & Arts (Văn hóa)', title: 'THPT #09 - Preserving Brocade & Folk Arts', bg1: '#be123c', bg2: '#b45309',
+          sit: 'Fewer young people today master traditional brocade weaving or folk instruments of Lao Cai\'s ethnic communities.',
+          q: '1. Share your viewpoint on safeguarding intangible cultural heritage among youth.\n2. Explain why cultural identity is vital in an era of globalization.\n3. Propose innovative ways to integrate traditional arts into modern youth culture.' },
+        { topic: 'Cultural Heritage & Arts (Văn hóa)', title: 'THPT #10 - Promoting Heritage via Digital Media', bg1: '#9f1239', bg2: '#4338ca',
+          sit: 'High school creators produce bilingual short documentaries showcasing Lao Cai\'s festivals and cuisine to global audiences.',
+          q: '1. State your viewpoint on using social media to promote local heritage.\n2. Explain how English proficiency amplifies cultural storytelling.\n3. Propose ideas to ensure digital cultural content remains authentic and respectful.' },
+        { topic: 'Local Tourism & Lao Cai (Du lịch địa phương)', title: 'THPT #11 - Sustainable Tourism in Sa Pa', bg1: '#0f766e', bg2: '#1e3a8a',
+          sit: 'Rapid tourism expansion in Sa Pa boosts local income but places heavy pressure on infrastructure and natural landscapes.',
+          q: '1. Express your viewpoint on balancing economic growth with environmental conservation.\n2. Explain why sustainable tourism is crucial for Lao Cai\'s long-term prosperity.\n3. Propose practical measures for authorities, businesses, and tourists.' },
+        { topic: 'Local Tourism & Lao Cai (Du lịch địa phương)', title: 'THPT #12 - Young Tourism Ambassadors', bg1: '#0369a1', bg2: '#065f46',
+          sit: 'International visitors at Bac Ha market wish to understand local customs, yet language barriers often limit interaction with local artisans.',
+          q: '1. State your viewpoint on the role of high school students as tourism ambassadors.\n2. Explain how cultural exchange enriches visitors\' experiences.\n3. Propose practical community projects where students assist international travelers.' }
       ];
-      return items;
+      return thptData.map((d, i) => ({
+        id: i + 1, topic: d.topic, title: d.title,
+        imageUrl: makeIllustrationSvg('THPT', i + 1, d.title.split(' - ')[1], d.topic.split('(')[0].trim(), d.bg1, d.bg2),
+        situation: d.sit, question: d.q, usedByTeam: null
+      }));
+    }
+
+    function createTeamsForLevel(level) {
+      const teams = {};
+      const prefix = level === 'TH' ? 'Tiểu học' : (level === 'THCS' ? 'THCS' : 'THPT');
+      const localities = ['TP Lào Cai', 'Sa Pa', 'Bắc Hà', 'Bảo Thắng', 'Bát Xát', 'Văn Bàn', 'Mường Khương', 'Si Ma Cai', 'Bảo Yên', 'Chuyên / DTNT'];
+      for (let i = 1; i <= 10; i++) {
+        teams[`TEAM_${i}`] = {
+          name: `Đội ${String(i).padStart(2, '0')} - ${prefix} ${localities[i - 1]}`,
+          drawnPicId: null,
+          judgeScores: {}
+        };
+      }
+      return teams;
     }
 
     function createInitialPart3State() {
-      const teams = {};
-      const defaultNames = [
-        'Đội 01 - THPT Chuyên Lào Cai',
-        'Đội 02 - THPT Số 1 TP Lào Cai',
-        'Đội 03 - THPT Số 1 Sa Pa',
-        'Đội 04 - THPT Số 1 Bắc Hà',
-        'Đội 05 - THPT Số 1 Bảo Thắng',
-        'Đội 06 - THPT Số 1 Bát Xát',
-        'Đội 07 - THPT Số 1 Văn Bàn',
-        'Đội 08 - THPT Số 1 Mường Khương',
-        'Đội 09 - THPT Số 1 Si Ma Cai',
-        'Đội 10 - THPT DTNT Tỉnh'
-      ];
-      for (let i = 1; i <= 10; i++) {
-        teams[`TEAM_${i}`] = {
-          name: defaultNames[i - 1],
-          drawnPicId: null,
-          judgeScores: {} // { JUDGE_1: { c1, c2, c3, total }, ... }
-        };
-      }
       return {
-        level: 'THPT',
-        activeTeamId: 'TEAM_1',
-        selectedPicId: null,
-        viewMode: 'DRAW_BOARD', // DRAW_BOARD | PRESENTING
-        timerPhase: 'IDLE', // IDLE | PREP | SPEAK | ENDED
-        timerEndAt: 0,
-        pictures: createDefault12Pictures(),
-        teams
+        currentLevel: 'THPT',
+        boards: {
+          TH: { activeTeamId: 'TEAM_1', selectedPicId: null, viewMode: 'DRAW_BOARD', timerPhase: 'IDLE', timerEndAt: 0, pictures: createDefault12PicturesForLevel('TH'), teams: createTeamsForLevel('TH') },
+          THCS: { activeTeamId: 'TEAM_1', selectedPicId: null, viewMode: 'DRAW_BOARD', timerPhase: 'IDLE', timerEndAt: 0, pictures: createDefault12PicturesForLevel('THCS'), teams: createTeamsForLevel('THCS') },
+          THPT: { activeTeamId: 'TEAM_1', selectedPicId: null, viewMode: 'DRAW_BOARD', timerPhase: 'IDLE', timerEndAt: 0, pictures: createDefault12PicturesForLevel('THPT'), teams: createTeamsForLevel('THPT') }
+        }
       };
     }
 
@@ -833,6 +841,16 @@
     let lastTickSec = -1;
     let editingPicturesBuffer = [];
     let currentEditingPicIndex = 0;
+
+    function getCurrentBoard(stateObj = matchState) {
+      const lvl = stateObj.currentLevel || 'THPT';
+      if (!stateObj.boards) stateObj.boards = createInitialPart3State().boards;
+      if (!stateObj.boards[lvl]) stateObj.boards[lvl] = createInitialPart3State().boards[lvl];
+      if (!Array.isArray(stateObj.boards[lvl].pictures)) {
+        stateObj.boards[lvl].pictures = Object.values(stateObj.boards[lvl].pictures || {});
+      }
+      return stateObj.boards[lvl];
+    }
 
     function getServerNow() { return Date.now() + serverTimeOffset; }
 
@@ -864,23 +882,9 @@
       } catch (e) {}
     }
 
-    // Báo hiệu khi còn 10 giây theo đúng Thể lệ QĐ 1226
-    function playTenSecondsAlert() {
-      playTone(880, 'triangle', 0.18, 0, 0.32);
-      playTone(1174.66, 'triangle', 0.28, 0.16, 0.35);
-    }
-
-    // Hiệu lệnh hết giờ
-    function playTimeUpBell() {
-      playTone(523.25, 'sawtooth', 0.45, 0, 0.32);
-      playTone(392.00, 'sawtooth', 0.65, 0.18, 0.32);
-    }
-
-    function playDrawShuffleSound() {
-      playTone(440, 'sine', 0.1, 0, 0.2);
-      playTone(554.37, 'sine', 0.1, 0.08, 0.2);
-      playTone(659.25, 'sine', 0.18, 0.16, 0.24);
-    }
+    function playTenSecondsAlert() { playTone(880, 'triangle', 0.18, 0, 0.32); playTone(1174.66, 'triangle', 0.28, 0.16, 0.35); }
+    function playTimeUpBell() { playTone(523.25, 'sawtooth', 0.45, 0, 0.32); playTone(392.00, 'sawtooth', 0.65, 0.18, 0.32); }
+    function playDrawShuffleSound() { playTone(440, 'sine', 0.1, 0, 0.2); playTone(554.37, 'sine', 0.1, 0.08, 0.2); playTone(659.25, 'sine', 0.18, 0.16, 0.24); }
 
     function toggleSound() {
       soundEnabled = !soundEnabled;
@@ -899,11 +903,8 @@
 
     function pushStateUpdate(newState) {
       matchState = newState;
-      if (fbDb) {
-        fbDb.ref(DB_ROOT_PATH).set(matchState);
-      } else {
-        renderAllUI();
-      }
+      if (fbDb) { fbDb.ref(DB_ROOT_PATH).set(matchState); }
+      else { renderAllUI(); }
     }
 
     function initFirebaseIfConfigured() {
@@ -919,22 +920,19 @@
 
         fbDb.ref('.info/serverTimeOffset').on('value', (s) => { serverTimeOffset = s.val() || 0; });
         fbDb.ref('.info/connected').on('value', (s) => {
-          if (s.val() === true) {
-            dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
-            text.innerText = 'Online • Đã kết nối Firebase';
-          } else {
-            dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
-            text.innerText = 'Đang đồng bộ...';
-          }
+          if (s.val() === true) { dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400'; text.innerText = 'Online • Đã kết nối Firebase'; }
+          else { dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse'; text.innerText = 'Đang đồng bộ...'; }
         });
 
         fbDb.ref(DB_ROOT_PATH).on('value', (snap) => {
           const val = snap.val();
-          if (val) {
+          if (val && val.boards) {
             matchState = val;
-            if (!Array.isArray(matchState.pictures)) {
-              matchState.pictures = Object.values(matchState.pictures || {});
-            }
+            ['TH', 'THCS', 'THPT'].forEach(lvl => {
+              if (matchState.boards[lvl] && !Array.isArray(matchState.boards[lvl].pictures)) {
+                matchState.boards[lvl].pictures = Object.values(matchState.boards[lvl].pictures || {});
+              }
+            });
             renderAllUI();
           } else {
             fbDb.ref(DB_ROOT_PATH).set(matchState);
@@ -947,20 +945,12 @@
       }
     }
 
-    // ==================== ĐĂNG NHẬP & PHÂN QUYỀN ====================
-    function quickDemoLogin(role) {
-      getAudioCtx();
-      enterArenaAs(role);
-    }
-
+    function quickDemoLogin(role) { getAudioCtx(); enterArenaAs(role); }
     function handleLogin() {
       getAudioCtx();
       const role = document.getElementById('login-role-select').value;
       const pin = document.getElementById('login-password-input').value.trim();
-      if (pin !== ROLE_PINS[role]) {
-        alert('Sai mã PIN phân quyền! Vui lòng kiểm tra lại.');
-        return;
-      }
+      if (pin !== ROLE_PINS[role]) { alert('Sai mã PIN phân quyền! Vui lòng kiểm tra lại.'); return; }
       enterArenaAs(role);
     }
 
@@ -968,18 +958,11 @@
       currentUserRole = role;
       document.getElementById('login-screen').classList.add('hidden');
       document.getElementById('arena-screen').classList.remove('hidden');
-
       if (role === 'PROJECTOR') document.body.classList.add('stage-16x9');
 
       const roleNames = {
-        ADMIN: 'MC / Ban Tổ Chức',
-        PROJECTOR: 'Màn Hình Chiếu LED',
-        TEAM_VIEW: 'Màn Hình Theo Dõi Đội Thi',
-        JUDGE_1: 'Giám Khảo 01',
-        JUDGE_2: 'Giám Khảo 02',
-        JUDGE_3: 'Giám Khảo 03',
-        JUDGE_4: 'Giám Khảo 04',
-        JUDGE_5: 'Giám Khảo 05'
+        ADMIN: 'MC / Ban Tổ Chức', PROJECTOR: 'Màn Hình Chiếu LED', TEAM_VIEW: 'Màn Hình Theo Dõi Đội Thi',
+        JUDGE_1: 'Giám Khảo 01', JUDGE_2: 'Giám Khảo 02', JUDGE_3: 'Giám Khảo 03', JUDGE_4: 'Giám Khảo 04', JUDGE_5: 'Giám Khảo 05'
       };
       document.getElementById('user-role-badge').classList.remove('hidden');
       document.getElementById('user-role-badge').classList.add('flex');
@@ -1007,11 +990,10 @@
       document.getElementById('user-role-badge').classList.add('hidden');
     }
 
-    // ==================== ĐIỀU HÀNH MC: CHỌN ĐỘI, BỐC THĂM 12 TRANH & ĐỒNG HỒ KÉP ====================
-    function adminChangeLevel() {
+    function adminSwitchLevel(newLevel) {
       if (currentUserRole !== 'ADMIN') return;
       const nextState = JSON.parse(JSON.stringify(matchState));
-      nextState.level = document.getElementById('admin-level-select').value;
+      nextState.currentLevel = newLevel;
       pushStateUpdate(nextState);
     }
 
@@ -1019,53 +1001,56 @@
       if (currentUserRole !== 'ADMIN') return;
       const teamId = document.getElementById('admin-active-team-select').value;
       const nextState = JSON.parse(JSON.stringify(matchState));
-      nextState.activeTeamId = teamId;
-      const drawnPic = nextState.teams[teamId]?.drawnPicId || null;
-      nextState.selectedPicId = drawnPic;
-      nextState.viewMode = drawnPic ? 'PRESENTING' : 'DRAW_BOARD';
-      nextState.timerPhase = 'IDLE';
-      nextState.timerEndAt = 0;
+      const board = getCurrentBoard(nextState);
+      board.activeTeamId = teamId;
+      const drawnPic = board.teams[teamId]?.drawnPicId || null;
+      board.selectedPicId = drawnPic;
+      board.viewMode = drawnPic ? 'PRESENTING' : 'DRAW_BOARD';
+      board.timerPhase = 'IDLE';
+      board.timerEndAt = 0;
       pushStateUpdate(nextState);
     }
 
     function adminShowDrawBoard() {
       if (currentUserRole !== 'ADMIN') return;
       const nextState = JSON.parse(JSON.stringify(matchState));
-      nextState.viewMode = 'DRAW_BOARD';
+      getCurrentBoard(nextState).viewMode = 'DRAW_BOARD';
       pushStateUpdate(nextState);
     }
 
     function adminPickSpecificPicture(picId) {
       if (currentUserRole !== 'ADMIN') return;
-      const pic = matchState.pictures.find(p => p.id === picId);
+      const boardCur = getCurrentBoard(matchState);
+      const pic = boardCur.pictures.find(p => p.id === picId);
       if (!pic || pic.usedByTeam) return;
 
       const nextState = JSON.parse(JSON.stringify(matchState));
-      const targetPic = nextState.pictures.find(p => p.id === picId);
-      targetPic.usedByTeam = nextState.activeTeamId;
-      nextState.teams[nextState.activeTeamId].drawnPicId = picId;
-      nextState.selectedPicId = picId;
-      nextState.viewMode = 'PRESENTING';
-      nextState.timerPhase = 'IDLE';
-      nextState.timerEndAt = 0;
+      const board = getCurrentBoard(nextState);
+      const targetPic = board.pictures.find(p => p.id === picId);
+      targetPic.usedByTeam = board.activeTeamId;
+      board.teams[board.activeTeamId].drawnPicId = picId;
+      board.selectedPicId = picId;
+      board.viewMode = 'PRESENTING';
+      board.timerPhase = 'IDLE';
+      board.timerEndAt = 0;
       playDrawShuffleSound();
       pushStateUpdate(nextState);
     }
 
     function adminRandomDrawPicture() {
       if (currentUserRole !== 'ADMIN') return;
-      const available = matchState.pictures.filter(p => !p.usedByTeam);
+      const boardCur = getCurrentBoard(matchState);
+      const available = boardCur.pictures.filter(p => !p.usedByTeam);
       if (available.length === 0) {
-        alert('Tất cả 12 tranh đã được bốc thăm hết!');
+        alert(`Tất cả 12 tranh của cấp ${LEVEL_NAMES[matchState.currentLevel]} đã được bốc thăm hết!`);
         return;
       }
-      if (matchState.teams[matchState.activeTeamId]?.drawnPicId) {
+      if (boardCur.teams[boardCur.activeTeamId]?.drawnPicId) {
         if (!confirm('Đội này đã bốc thăm 1 tranh rồi. Bạn có muốn bốc lại tranh khác cho đội này không?')) return;
       }
 
-      // Hiệu ứng chạy đèn ngẫu nhiên trên bảng 12 thẻ trước khi chốt tranh
       const nextStatePreview = JSON.parse(JSON.stringify(matchState));
-      nextStatePreview.viewMode = 'DRAW_BOARD';
+      getCurrentBoard(nextStatePreview).viewMode = 'DRAW_BOARD';
       pushStateUpdate(nextStatePreview);
 
       let ticks = 0;
@@ -1087,14 +1072,16 @@
 
     function adminStartTimerPhase(phase) {
       if (currentUserRole !== 'ADMIN') return;
-      if (!matchState.selectedPicId) {
+      const boardCur = getCurrentBoard(matchState);
+      if (!boardCur.selectedPicId) {
         alert('Vui lòng bốc thăm hoặc chọn 01 tranh tình huống trước khi bấm giờ!');
         return;
       }
       const nextState = JSON.parse(JSON.stringify(matchState));
-      nextState.viewMode = 'PRESENTING';
-      nextState.timerPhase = phase; // 'PREP' (60s) hoặc 'SPEAK' (60s)
-      nextState.timerEndAt = getServerNow() + 60 * 1000;
+      const board = getCurrentBoard(nextState);
+      board.viewMode = 'PRESENTING';
+      board.timerPhase = phase;
+      board.timerEndAt = getServerNow() + 60 * 1000;
       lastTickSec = -1;
       playTone(659.25, 'triangle', 0.2, 0, 0.25);
       pushStateUpdate(nextState);
@@ -1103,22 +1090,26 @@
     function adminStopTimerPhase() {
       if (currentUserRole !== 'ADMIN') return;
       const nextState = JSON.parse(JSON.stringify(matchState));
-      nextState.timerPhase = 'ENDED';
-      nextState.timerEndAt = 0;
+      const board = getCurrentBoard(nextState);
+      board.timerPhase = 'ENDED';
+      board.timerEndAt = 0;
       pushStateUpdate(nextState);
     }
 
-    function adminResetPart3() {
-      if (!confirm('Bạn có chắc chắn muốn đặt lại toàn bộ Phần 3 (mở lại 12 tranh & xóa điểm)?')) return;
-      const fresh = createInitialPart3State();
-      fresh.pictures = matchState.pictures.map(p => ({ ...p, usedByTeam: null }));
-      Object.keys(fresh.teams).forEach(k => {
-        if (matchState.teams[k]?.name) fresh.teams[k].name = matchState.teams[k].name;
+    function adminResetCurrentLevel() {
+      const lvl = matchState.currentLevel || 'THPT';
+      if (!confirm(`Bạn có chắc chắn muốn đặt lại toàn bộ bảng thi cấp ${LEVEL_NAMES[lvl]} (mở lại 12 tranh & xóa điểm của cấp này)?`)) return;
+      const nextState = JSON.parse(JSON.stringify(matchState));
+      const oldBoard = getCurrentBoard(nextState);
+      const freshBoard = createInitialPart3State().boards[lvl];
+      freshBoard.pictures = oldBoard.pictures.map(p => ({ ...p, usedByTeam: null }));
+      Object.keys(freshBoard.teams).forEach(k => {
+        if (oldBoard.teams[k]?.name) freshBoard.teams[k].name = oldBoard.teams[k].name;
       });
-      pushStateUpdate(fresh);
+      nextState.boards[lvl] = freshBoard;
+      pushStateUpdate(nextState);
     }
 
-    // ==================== CHẤM ĐIỂM BAN GIÁM KHẢO (15 + 15 + 10 = 40 ĐIỂM) ====================
     function recalcJudgeLiveTotal() {
       const c1 = Math.min(15, Math.max(0, parseFloat(document.getElementById('judge-score-c1').value) || 0));
       const c2 = Math.min(15, Math.max(0, parseFloat(document.getElementById('judge-score-c2').value) || 0));
@@ -1129,7 +1120,9 @@
 
     function submitJudgeScore() {
       if (!currentUserRole || !currentUserRole.startsWith('JUDGE_')) return;
-      const teamId = matchState.activeTeamId;
+      const lvl = matchState.currentLevel || 'THPT';
+      const board = getCurrentBoard(matchState);
+      const teamId = board.activeTeamId;
       const c1 = Math.min(15, Math.max(0, parseFloat(document.getElementById('judge-score-c1').value) || 0));
       const c2 = Math.min(15, Math.max(0, parseFloat(document.getElementById('judge-score-c2').value) || 0));
       const c3 = Math.min(10, Math.max(0, parseFloat(document.getElementById('judge-score-c3').value) || 0));
@@ -1137,13 +1130,13 @@
 
       const payload = { c1, c2, c3, total, updatedAt: getServerNow() };
       if (fbDb) {
-        fbDb.ref(`${DB_ROOT_PATH}/teams/${teamId}/judgeScores/${currentUserRole}`).set(payload);
+        fbDb.ref(`${DB_ROOT_PATH}/boards/${lvl}/teams/${teamId}/judgeScores/${currentUserRole}`).set(payload);
       } else {
-        if (!matchState.teams[teamId].judgeScores) matchState.teams[teamId].judgeScores = {};
-        matchState.teams[teamId].judgeScores[currentUserRole] = payload;
+        if (!board.teams[teamId].judgeScores) board.teams[teamId].judgeScores = {};
+        board.teams[teamId].judgeScores[currentUserRole] = payload;
         pushStateUpdate(matchState);
       }
-      document.getElementById('judge-save-status').innerText = `✓ Đã gửi phiếu điểm (${total}đ) cho ${matchState.teams[teamId].name}!`;
+      document.getElementById('judge-save-status').innerText = `✓ Đã gửi phiếu điểm (${total}đ) cho ${board.teams[teamId].name}!`;
       playTone(783.99, 'sine', 0.2, 0, 0.22);
     }
 
@@ -1155,22 +1148,34 @@
       return { avg: Number((sum / entries.length).toFixed(2)), count: entries.length };
     }
 
-    // ==================== CẬP NHẬT GIAO DIỆN & ĐỒNG HỒ ĐẾM NGƯỢC ====================
     function renderAllUI() {
       if (!currentUserRole) return;
 
-      const activeTeamId = matchState.activeTeamId || 'TEAM_1';
-      const activeTeam = matchState.teams[activeTeamId] || { name: activeTeamId };
-      const selectedPic = matchState.pictures.find(p => p.id === matchState.selectedPicId) || null;
+      const lvl = matchState.currentLevel || 'THPT';
+      const lvlLabel = LEVEL_NAMES[lvl] || lvl;
+      const board = getCurrentBoard(matchState);
+      const activeTeamId = board.activeTeamId || 'TEAM_1';
+      const activeTeam = board.teams[activeTeamId] || { name: activeTeamId };
+      const selectedPic = board.pictures.find(p => p.id === board.selectedPicId) || null;
 
-      // 1. Cập nhật Select Đội & Cấp học trên Bảng điều khiển MC
+      document.getElementById('header-level-pill').innerText = `BẢNG ${lvlLabel.toUpperCase()} (12 TRANH)`;
+      document.getElementById('stage-level-tag').innerText = `CẤP ${lvlLabel.toUpperCase()}`;
+      document.getElementById('draw-board-title').innerHTML = `<i data-lucide="layout-grid" class="w-5 h-5 text-amber-400"></i> BỘ 12 TRANH TÌNH HUỐNG - CẤP ${lvlLabel.toUpperCase()} (6 CHỦ ĐỀ × 2 TRANH)`;
+      document.getElementById('scoreboard-title').innerHTML = `<i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i> BẢNG ĐIỂM ${lvlLabel.toUpperCase()} (TB BGK)`;
+
       if (currentUserRole === 'ADMIN') {
-        document.getElementById('admin-level-select').value = matchState.level || 'THPT';
+        ['TH', 'THCS', 'THPT'].forEach(code => {
+          const b = document.getElementById(`btn-lvl-${code}`);
+          if (code === lvl) b.className = 'px-3 py-1 rounded-lg text-xs font-black bg-amber-500 text-slate-950 shadow transition';
+          else b.className = 'px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:bg-slate-800 transition';
+        });
+        document.getElementById('btn-manage-bank-label').innerText = `Quản Lý 12 Tranh Cấp ${lvlLabel}`;
+
         const teamSel = document.getElementById('admin-active-team-select');
         teamSel.innerHTML = '';
         for (let i = 1; i <= 10; i++) {
           const tKey = `TEAM_${i}`;
-          const t = matchState.teams[tKey];
+          const t = board.teams[tKey];
           const doneTag = t?.drawnPicId ? ` [Tranh #${t.drawnPicId}]` : ' [Chưa bốc]';
           const opt = document.createElement('option');
           opt.value = tKey;
@@ -1180,7 +1185,6 @@
         }
       }
 
-      // 2. Cập nhật Thanh Trạng Thái Sân Khấu
       document.getElementById('stage-active-team-name').innerText = activeTeam.name;
       document.getElementById('stage-picture-badge').innerText = selectedPic
         ? `Tranh #${String(selectedPic.id).padStart(2, '0')} • ${selectedPic.topic.split('(')[0].trim()}`
@@ -1188,15 +1192,15 @@
 
       const phaseBadge = document.getElementById('stage-phase-badge');
       const phaseInst = document.getElementById('stage-phase-instruction');
-      if (matchState.timerPhase === 'PREP') {
+      if (board.timerPhase === 'PREP') {
         phaseBadge.className = 'px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider';
         phaseBadge.innerText = 'PREPARATION • 01 PHÚT CHUẨN BỊ';
         phaseInst.innerText = 'Đội thi thảo luận và ghi chú trên giấy do Ban Tổ chức cung cấp (Báo hiệu khi còn 10 giây).';
-      } else if (matchState.timerPhase === 'SPEAK') {
+      } else if (board.timerPhase === 'SPEAK') {
         phaseBadge.className = 'px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black text-xs uppercase tracking-wider';
         phaseBadge.innerText = 'PRESENTATION • 01 PHÚT TRÌNH BÀY';
         phaseInst.innerText = 'Cả 02 thí sinh trong đội lần lượt trình bày với thời lượng tương đương (Dừng ngay khi hết giờ).';
-      } else if (matchState.timerPhase === 'ENDED') {
+      } else if (board.timerPhase === 'ENDED') {
         phaseBadge.className = 'px-3 py-1 rounded-lg bg-rose-600 text-white font-black text-xs uppercase tracking-wider';
         phaseBadge.innerText = 'TIME IS UP • HẾT GIỜ TRÌNH BÀY';
         phaseInst.innerText = 'Đã có hiệu lệnh hết giờ. Phần trình bày sau hiệu lệnh không được chấm điểm.';
@@ -1205,38 +1209,33 @@
         phaseBadge.innerText = selectedPic ? 'PICTURE SELECTED • MC ĐỌC ĐỀ 01 LẦN' : 'READY • CHỜ BỐC THĂM TRANH';
         phaseInst.innerText = selectedPic
           ? 'MC đọc tình huống và câu hỏi bằng tiếng Anh 01 lần trước khi bấm giờ 01 phút chuẩn bị.'
-          : 'MC mời đội thi lên sân khấu bốc thăm ngẫu nhiên 01 tranh tình huống.';
+          : `MC mời đội thi cấp ${lvlLabel} lên sân khấu bốc thăm ngẫu nhiên 01 tranh tình huống.`;
       }
 
-      // 3. Hiển thị Bảng 12 Thẻ Bốc Thăm hoặc Màn Chiếu Tranh & Câu Hỏi
-      const showPresent = (matchState.viewMode === 'PRESENTING' && Boolean(selectedPic));
+      const showPresent = (board.viewMode === 'PRESENTING' && Boolean(selectedPic));
       document.getElementById('draw-board-panel').classList.toggle('hidden', showPresent);
       document.getElementById('stage-presentation-panel').classList.toggle('hidden', !showPresent);
 
-      const remainingCount = matchState.pictures.filter(p => !p.usedByTeam).length;
+      const remainingCount = board.pictures.filter(p => !p.usedByTeam).length;
       document.getElementById('remaining-pics-count').innerText = remainingCount;
 
       const drawGrid = document.getElementById('draw-cards-grid');
       drawGrid.innerHTML = '';
-      matchState.pictures.forEach((pic) => {
+      board.pictures.forEach((pic) => {
         const isUsed = Boolean(pic.usedByTeam);
-        const usedTeamName = isUsed ? (matchState.teams[pic.usedByTeam]?.name || pic.usedByTeam) : '';
+        const usedTeamName = isUsed ? (board.teams[pic.usedByTeam]?.name || pic.usedByTeam) : '';
         const card = document.createElement('div');
         card.id = `draw-card-${pic.id}`;
         card.className = `draw-card rounded-2xl p-4 flex flex-col justify-between min-h-[120px] ${
           isUsed ? 'draw-card-used cursor-not-allowed' : `draw-card-available ${currentUserRole === 'ADMIN' ? 'cursor-pointer' : ''}`
         }`;
-        if (!isUsed && currentUserRole === 'ADMIN') {
-          card.onclick = () => adminPickSpecificPicture(pic.id);
-        }
+        if (!isUsed && currentUserRole === 'ADMIN') card.onclick = () => adminPickSpecificPicture(pic.id);
         card.innerHTML = `
           <div class="flex items-center justify-between">
             <span class="px-2.5 py-0.5 rounded-lg ${isUsed ? 'bg-slate-800 text-slate-400' : 'bg-amber-400 text-slate-950'} font-black text-xs">
-              TRANH #${String(pic.id).padStart(2, '0')}
+              ${lvl} #${String(pic.id).padStart(2, '0')}
             </span>
-            ${isUsed
-              ? '<span class="text-[10px] font-bold text-rose-400 uppercase">Đã bốc</span>'
-              : '<span class="text-[10px] font-bold text-sky-200 uppercase">Sẵn sàng</span>'}
+            ${isUsed ? '<span class="text-[10px] font-bold text-rose-400 uppercase">Đã bốc</span>' : '<span class="text-[10px] font-bold text-sky-200 uppercase">Sẵn sàng</span>'}
           </div>
           <div class="mt-3">
             ${isUsed
@@ -1248,17 +1247,16 @@
       });
 
       if (showPresent && selectedPic) {
-        document.getElementById('present-pic-number').innerText = `PICTURE #${String(selectedPic.id).padStart(2, '0')} • ${selectedPic.title}`;
+        document.getElementById('present-pic-number').innerText = `${lvlLabel.toUpperCase()} • PICTURE #${String(selectedPic.id).padStart(2, '0')}`;
         document.getElementById('present-pic-topic').innerText = `Topic: ${selectedPic.topic}`;
         document.getElementById('stage-picture-img').src = selectedPic.imageUrl;
         document.getElementById('stage-situation-text').innerText = selectedPic.situation;
         document.getElementById('stage-question-text').innerText = selectedPic.question;
       }
 
-      // 4. Cập nhật Phiếu Chấm Điểm của Ban Giám Khảo
       if (currentUserRole.startsWith('JUDGE_')) {
-        document.getElementById('judge-scoring-title').innerText = `Chấm điểm: ${activeTeam.name}`;
-        document.getElementById('judge-c1-desc').innerText = matchState.level === 'TH'
+        document.getElementById('judge-scoring-title').innerText = `Chấm điểm (${lvlLabel}): ${activeTeam.name}`;
+        document.getElementById('judge-c1-desc').innerText = lvl === 'TH'
           ? 'Cấp Tiểu học: Nêu lựa chọn, lý giải lựa chọn và liên hệ bản thân.'
           : 'Cấp THCS/THPT: Nêu quan điểm, lý giải quan điểm và đề xuất giải pháp.';
 
@@ -1271,10 +1269,9 @@
         }
       }
 
-      // 5. Cập nhật Bảng Xếp Hạng 10 Đội Thi (Trung bình điểm các Giám khảo)
       const sbList = document.getElementById('scoreboard-list');
       sbList.innerHTML = '';
-      const ranked = Object.entries(matchState.teams).map(([k, t]) => {
+      const ranked = Object.entries(board.teams).map(([k, t]) => {
         const res = computeTeamAverageScore(t);
         return { key: k, name: t.name, avg: res.avg, count: res.count, drawnPicId: t.drawnPicId };
       }).sort((a, b) => b.avg - a.avg);
@@ -1311,9 +1308,11 @@
       const box = document.getElementById('timer-box-container');
       if (!cdEl) return;
 
-      if ((matchState.timerPhase === 'PREP' || matchState.timerPhase === 'SPEAK') && Number(matchState.timerEndAt) > 0) {
-        const remainMs = Number(matchState.timerEndAt) - getServerNow();
-        phaseLabel.innerText = matchState.timerPhase === 'PREP' ? 'CHUẨN BỊ (60S)' : 'TRÌNH BÀY (60S)';
+      const board = getCurrentBoard(matchState);
+
+      if ((board.timerPhase === 'PREP' || board.timerPhase === 'SPEAK') && Number(board.timerEndAt) > 0) {
+        const remainMs = Number(board.timerEndAt) - getServerNow();
+        phaseLabel.innerText = board.timerPhase === 'PREP' ? 'CHUẨN BỊ (60S)' : 'TRÌNH BÀY (60S)';
 
         if (remainMs <= 0) {
           cdEl.innerText = '00:00';
@@ -1327,8 +1326,9 @@
           }
           if (currentUserRole === 'ADMIN') {
             const nextState = JSON.parse(JSON.stringify(matchState));
-            nextState.timerPhase = 'ENDED';
-            nextState.timerEndAt = 0;
+            const b = getCurrentBoard(nextState);
+            b.timerPhase = 'ENDED';
+            b.timerEndAt = 0;
             pushStateUpdate(nextState);
           }
         } else {
@@ -1339,12 +1339,8 @@
 
           if (sec !== lastTickSec) {
             lastTickSec = sec;
-            // Báo hiệu đặc biệt khi còn đúng 10 giây theo đúng Thể lệ QĐ 1226
-            if (sec === 10 && (currentUserRole === 'PROJECTOR' || currentUserRole === 'ADMIN')) {
-              playTenSecondsAlert();
-            } else if (sec < 10 && sec >= 1 && (currentUserRole === 'PROJECTOR' || currentUserRole === 'ADMIN')) {
-              playTone(780, 'sine', 0.08, 0, 0.14);
-            }
+            if (sec === 10 && (currentUserRole === 'PROJECTOR' || currentUserRole === 'ADMIN')) playTenSecondsAlert();
+            else if (sec < 10 && sec >= 1 && (currentUserRole === 'PROJECTOR' || currentUserRole === 'ADMIN')) playTone(780, 'sine', 0.08, 0, 0.14);
           }
 
           if (sec <= 10) {
@@ -1359,27 +1355,27 @@
         }
       } else {
         lastTickSec = -1;
-        phaseLabel.innerText = matchState.timerPhase === 'ENDED' ? 'ĐÃ HẾT GIỜ' : 'SẴN SÀNG';
-        cdEl.innerText = matchState.timerPhase === 'ENDED' ? '00:00' : '01:00';
-        cdEl.className = `mono text-4xl md:text-5xl font-black ${matchState.timerPhase === 'ENDED' ? 'text-rose-500' : 'text-amber-400'}`;
+        phaseLabel.innerText = board.timerPhase === 'ENDED' ? 'ĐÃ HẾT GIỜ' : 'SẴN SÀNG';
+        cdEl.innerText = board.timerPhase === 'ENDED' ? '00:00' : '01:00';
+        cdEl.className = `mono text-4xl md:text-5xl font-black ${board.timerPhase === 'ENDED' ? 'text-rose-500' : 'text-amber-400'}`;
         box.className = 'flex items-center gap-3 bg-slate-950 px-5 py-3 rounded-2xl border-2 border-slate-700 shadow-inner';
         subLabel.innerText = '01 phút chuẩn bị • 01 phút nói';
       }
     }
 
-    // ==================== MODAL QUẢN LÝ BỘ 12 TRANH & CÂU HỎI (THÊM ẢNH + TEXT) ====================
     function openQuestionBankModal() {
-      editingPicturesBuffer = JSON.parse(JSON.stringify(matchState.pictures || []));
-      if (editingPicturesBuffer.length === 0) editingPicturesBuffer = createDefault12Pictures();
+      const lvl = matchState.currentLevel || 'THPT';
+      const board = getCurrentBoard(matchState);
+      document.getElementById('modal-bank-heading').innerHTML = `<i data-lucide="image-plus" class="w-5 h-5 text-amber-400"></i> Quản Lý Bộ 12 Tranh Tình Huống - Cấp ${LEVEL_NAMES[lvl]}`;
+      editingPicturesBuffer = JSON.parse(JSON.stringify(board.pictures || []));
+      if (editingPicturesBuffer.length === 0) editingPicturesBuffer = createDefault12PicturesForLevel(lvl);
       currentEditingPicIndex = 0;
       renderQuestionBankEditor();
       document.getElementById('question-bank-modal').classList.remove('hidden');
       if (window.lucide) lucide.createIcons();
     }
 
-    function closeQuestionBankModal() {
-      document.getElementById('question-bank-modal').classList.add('hidden');
-    }
+    function closeQuestionBankModal() { document.getElementById('question-bank-modal').classList.add('hidden'); }
 
     function renderQuestionBankEditor() {
       const tabsDiv = document.getElementById('modal-pic-tabs');
@@ -1387,21 +1383,14 @@
       editingPicturesBuffer.forEach((p, idx) => {
         const active = idx === currentEditingPicIndex;
         const btn = document.createElement('button');
-        btn.className = `px-3 py-1.5 rounded-lg text-xs font-black transition ${
-          active ? 'bg-amber-500 text-slate-950 shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-        }`;
+        btn.className = `px-3 py-1.5 rounded-lg text-xs font-black transition ${active ? 'bg-amber-500 text-slate-950 shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`;
         btn.innerText = `Tranh ${String(idx + 1).padStart(2, '0')}`;
-        btn.onclick = () => {
-          syncCurrentEditingPicToBuffer();
-          currentEditingPicIndex = idx;
-          renderQuestionBankEditor();
-        };
+        btn.onclick = () => { syncCurrentEditingPicToBuffer(); currentEditingPicIndex = idx; renderQuestionBankEditor(); };
         tabsDiv.appendChild(btn);
       });
 
       const cur = editingPicturesBuffer[currentEditingPicIndex];
       if (!cur) return;
-
       document.getElementById('edit-pic-preview').src = cur.imageUrl || '';
       document.getElementById('edit-pic-url').value = (cur.imageUrl && !cur.imageUrl.startsWith('data:image/svg')) ? cur.imageUrl : '';
       document.getElementById('edit-pic-topic').value = cur.topic || 'Study & School Life (Học tập)';
@@ -1420,7 +1409,6 @@
       cur.question = document.getElementById('edit-pic-question').value.trim();
     }
 
-    // Tự động nén ảnh khi giáo viên tải ảnh từ máy tính lên để lưu mượt mà trên Firebase
     function handlePictureFileUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -1433,10 +1421,8 @@
           const scale = img.width > maxW ? (maxW / img.width) : 1;
           canvas.width = Math.round(img.width * scale);
           canvas.height = Math.round(img.height * scale);
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
           const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
-
           editingPicturesBuffer[currentEditingPicIndex].imageUrl = compressedDataUrl;
           document.getElementById('edit-pic-preview').src = compressedDataUrl;
           document.getElementById('edit-pic-url').value = '';
@@ -1448,20 +1434,16 @@
 
     function onEditPicUrlInput() {
       const url = document.getElementById('edit-pic-url').value.trim();
-      if (url) {
-        editingPicturesBuffer[currentEditingPicIndex].imageUrl = url;
-        document.getElementById('edit-pic-preview').src = url;
-      }
+      if (url) { editingPicturesBuffer[currentEditingPicIndex].imageUrl = url; document.getElementById('edit-pic-preview').src = url; }
     }
 
     function addNewPictureItem() {
       syncCurrentEditingPicToBuffer();
+      const lvl = matchState.currentLevel || 'THPT';
       const nextNum = editingPicturesBuffer.length + 1;
       editingPicturesBuffer.push({
-        id: nextNum,
-        topic: 'Local Tourism & Lao Cai (Du lịch địa phương)',
-        title: `Picture ${String(nextNum).padStart(2, '0')} - New Situation`,
-        imageUrl: makeIllustrationSvg(nextNum, `Situation #${nextNum}`, 'Upload image or paste URL below', '#1e3a8a', '#065f46'),
+        id: nextNum, topic: 'Local Tourism & Lao Cai (Du lịch địa phương)', title: `${lvl} #${String(nextNum).padStart(2, '0')} - New Situation`,
+        imageUrl: makeIllustrationSvg(lvl, nextNum, `Situation #${nextNum}`, 'Upload image or paste URL below', '#1e3a8a', '#065f46'),
         situation: 'Enter the English situation text here...',
         question: '1. State your opinion / choice...\n2. Explain your reasons...\n3. Propose practical solutions / relate to yourself...',
         usedByTeam: null
@@ -1479,9 +1461,10 @@
       renderQuestionBankEditor();
     }
 
-    function resetDefault12Pictures() {
-      if (!confirm('Khôi phục lại bộ 12 tranh mẫu ban đầu?')) return;
-      editingPicturesBuffer = createDefault12Pictures();
+    function resetDefault12PicturesForCurrentLevel() {
+      const lvl = matchState.currentLevel || 'THPT';
+      if (!confirm(`Khôi phục lại bộ 12 tranh mẫu của cấp ${LEVEL_NAMES[lvl]}?`)) return;
+      editingPicturesBuffer = createDefault12PicturesForLevel(lvl);
       currentEditingPicIndex = 0;
       renderQuestionBankEditor();
     }
@@ -1490,19 +1473,22 @@
       syncCurrentEditingPicToBuffer();
       editingPicturesBuffer.forEach((p, idx) => { p.id = idx + 1; });
       const nextState = JSON.parse(JSON.stringify(matchState));
-      nextState.pictures = editingPicturesBuffer;
+      const board = getCurrentBoard(nextState);
+      board.pictures = editingPicturesBuffer;
       pushStateUpdate(nextState);
       closeQuestionBankModal();
-      alert('Đã lưu và đồng bộ bộ tranh tình huống lên tất cả các máy!');
+      alert(`Đã lưu và đồng bộ bộ 12 tranh cho cấp ${LEVEL_NAMES[matchState.currentLevel]}!`);
     }
 
-    // ==================== MODAL THỨ TỰ 10 ĐỘI THI ====================
     function openTeamsOrderModal() {
+      const lvl = matchState.currentLevel || 'THPT';
+      const board = getCurrentBoard(matchState);
+      document.getElementById('teams-modal-title').innerHTML = `<i data-lucide="users" class="w-5 h-5 text-amber-400"></i> Danh Sách Đội Thi Cấp ${LEVEL_NAMES[lvl]}`;
       const box = document.getElementById('teams-order-inputs');
       box.innerHTML = '';
       for (let i = 1; i <= 10; i++) {
         const k = `TEAM_${i}`;
-        const name = matchState.teams[k]?.name || `Đội ${String(i).padStart(2, '0')}`;
+        const name = board.teams[k]?.name || `Đội ${String(i).padStart(2, '0')}`;
         box.innerHTML += `
           <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-2">
             <span class="px-2 py-1 rounded bg-amber-500/20 text-amber-300 font-mono font-bold text-xs">Lượt ${String(i).padStart(2, '0')}</span>
@@ -1515,58 +1501,101 @@
     function closeTeamsOrderModal() { document.getElementById('teams-order-modal').classList.add('hidden'); }
     function saveTeamsOrder() {
       const nextState = JSON.parse(JSON.stringify(matchState));
+      const board = getCurrentBoard(nextState);
       for (let i = 1; i <= 10; i++) {
         const k = `TEAM_${i}`;
         const val = document.getElementById(`team-order-inp-${k}`).value.trim();
-        if (val) nextState.teams[k].name = val;
+        if (val) board.teams[k].name = val;
       }
       pushStateUpdate(nextState);
       closeTeamsOrderModal();
     }
 
-    // ==================== XUẤT / NHẬP JSON & FIREBASE & LED ====================
     function exportPart3JSON() {
-      const data = { level: matchState.level, pictures: matchState.pictures };
+      const lvl = matchState.currentLevel || 'THPT';
+      const board = getCurrentBoard(matchState);
+      const data = { part: 'PART3', level: lvl, pictures: board.pictures };
       const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `bo-12-tranh-phan3-${matchState.level}-laocai2026.json`;
+      a.download = `bo-12-tranh-phan3-${lvl}-laocai2026.json`;
       a.click();
       URL.revokeObjectURL(url);
     }
 
-    function importPart3JSON(event) {
+    async function deriveAesKeyForImport(password, salt) {
+      const enc = new TextEncoder();
+      const baseKey = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt, iterations: 120000, hash: 'SHA-256' }, baseKey, { name: 'AES-GCM', length: 256 }, false, ['decrypt']);
+    }
+
+    function base64ToBufImport(b64) {
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return bytes;
+    }
+
+    async function importPart3File(event) {
       const file = event.target.files[0];
       if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        try {
-          const parsed = JSON.parse(e.target.result);
-          if (!Array.isArray(parsed.pictures) || parsed.pictures.length === 0) {
-            alert('File JSON không hợp lệ!');
-            return;
-          }
-          const nextState = JSON.parse(JSON.stringify(matchState));
-          if (parsed.level) nextState.level = parsed.level;
-          nextState.pictures = parsed.pictures.map((p, idx) => ({
-            id: idx + 1,
-            topic: p.topic || 'General Topic',
-            title: p.title || `Picture ${idx + 1}`,
-            imageUrl: p.imageUrl || makeIllustrationSvg(idx + 1, `Picture #${idx + 1}`, '', '#1e3a8a', '#065f46'),
-            situation: p.situation || '',
-            question: p.question || '',
-            usedByTeam: null
-          }));
-          nextState.selectedPicId = null;
-          nextState.viewMode = 'DRAW_BOARD';
-          pushStateUpdate(nextState);
-          alert('Đã nạp bộ tranh từ file JSON thành công!');
-        } catch (err) {
-          alert('Lỗi đọc file JSON!');
+      try {
+        const text = await file.text();
+        let parsed = JSON.parse(text);
+
+        if (parsed.format === 'LAOCAI_ENGLISH_CONTEST_ENCRYPTED_V1') {
+          const pwd = prompt('File đề này được bảo mật bằng mật khẩu AES-256. Nhập mật khẩu của Trưởng ban ra đề để mở khóa:');
+          if (!pwd) return;
+          const salt = base64ToBufImport(parsed.salt);
+          const iv = base64ToBufImport(parsed.iv);
+          const cipher = base64ToBufImport(parsed.ciphertext);
+          const key = await deriveAesKeyForImport(pwd.trim(), salt);
+          const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, cipher);
+          parsed = JSON.parse(new TextDecoder().decode(plainBuf));
         }
-      };
-      reader.readAsText(file);
+
+        const nextState = JSON.parse(JSON.stringify(matchState));
+
+        if (parsed.allLevels && typeof parsed.allLevels === 'object') {
+          ['TH', 'THCS', 'THPT'].forEach(code => {
+            if (Array.isArray(parsed.allLevels[code])) {
+              nextState.boards[code].pictures = parsed.allLevels[code].map((p, idx) => ({
+                id: idx + 1, topic: p.topic || 'General Topic', title: p.title || `${code} #${idx + 1}`,
+                imageUrl: p.imageUrl || makeIllustrationSvg(code, idx + 1, `Picture #${idx + 1}`, '', '#1e3a8a', '#065f46'),
+                situation: p.situation || '', question: p.question || '', usedByTeam: null
+              }));
+              nextState.boards[code].selectedPicId = null;
+              nextState.boards[code].viewMode = 'DRAW_BOARD';
+            }
+          });
+          pushStateUpdate(nextState);
+          alert('Đã nạp đồng bộ thành công cả 3 bộ đề (Tiểu học, THCS, THPT) vào hệ thống!');
+          return;
+        }
+
+        if (!Array.isArray(parsed.pictures) || parsed.pictures.length === 0) {
+          alert('File đề không chứa danh sách tranh Phần 3 hợp lệ!');
+          return;
+        }
+
+        const targetLvl = ['TH', 'THCS', 'THPT'].includes(parsed.level) ? parsed.level : (matchState.currentLevel || 'THPT');
+        nextState.currentLevel = targetLvl;
+        const board = getCurrentBoard(nextState);
+        board.pictures = parsed.pictures.map((p, idx) => ({
+          id: idx + 1, topic: p.topic || 'General Topic', title: p.title || `${targetLvl} #${idx + 1}`,
+          imageUrl: p.imageUrl || makeIllustrationSvg(targetLvl, idx + 1, `Picture #${idx + 1}`, '', '#1e3a8a', '#065f46'),
+          situation: p.situation || '', question: p.question || '', usedByTeam: null
+        }));
+        board.selectedPicId = null;
+        board.viewMode = 'DRAW_BOARD';
+        pushStateUpdate(nextState);
+        alert(`Đã mở khóa & nạp thành công bộ ${board.pictures.length} tranh cho bảng ${LEVEL_NAMES[targetLvl]}!`);
+      } catch (err) {
+        alert('Không thể mở file đề! Có thể bạn nhập sai mật khẩu giải mã hoặc file không đúng định dạng.');
+      } finally {
+        event.target.value = '';
+      }
     }
 
     function openFirebaseModal() { document.getElementById('firebase-modal').classList.remove('hidden'); }
@@ -1584,9 +1613,7 @@
       closeFirebaseModal();
     }
 
-    function toggleStage16x9Mode() {
-      document.body.classList.toggle('stage-16x9');
-    }
+    function toggleStage16x9Mode() { document.body.classList.toggle('stage-16x9'); }
     function openLedThemeModal() { document.getElementById('led-theme-modal').classList.remove('hidden'); }
     function closeLedThemeModal() { document.getElementById('led-theme-modal').classList.add('hidden'); }
     function applyLedPreset(name) {
