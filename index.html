@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Part 3: Finish Line - Học Sinh Lào Cai Giỏi Tiếng Anh 2026-2027</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --led-bg-color: #0b2545;
+      --led-bg-composite: radial-gradient(circle at 20% 20%, rgba(255,255,255,0.08) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(255,255,255,0.06) 0%, transparent 50%);
+      --led-card-bg: rgba(19, 49, 92, 0.88);
+      --led-inner-bg: rgba(11, 30, 58, 0.90);
+      --led-card-border: rgba(253, 224, 71, 0.42);
+      --led-text-main: #ffffff;
+      --led-text-accent: #fde047;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--led-bg-color) !important;
+      background-image: var(--led-bg-composite) !important;
+      background-size: cover !important;
+      background-position: center !important;
+      background-attachment: fixed !important;
+      color: var(--led-text-main) !important;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .heading-font { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    .brocade-border {
+      height: 5px;
+      width: 100%;
+      background: repeating-linear-gradient(
+        90deg,
+        #e11d48 0px, #e11d48 14px,
+        #f59e0b 14px, #f59e0b 28px,
+        #10b981 28px, #10b981 42px,
+        #3b82f6 42px, #3b82f6 56px
+      );
+    }
+
+    .glass-card {
+      background: var(--led-card-bg) !important;
+      backdrop-filter: blur(14px);
+      border: 1.5px solid var(--led-card-border) !important;
+      color: var(--led-text-main) !important;
+    }
+    .led-surface-box {
+      background: var(--led-inner-bg) !important;
+      border-color: var(--led-card-border) !important;
+      color: var(--led-text-main) !important;
+    }
+
+    /* Hiệu ứng bốc thăm 12 tranh */
+    .draw-card {
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .draw-card-available {
+      background: linear-gradient(145deg, #1d4ed8, #1e3a8a);
+      border: 2px solid #93c5fd;
+      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.4);
+    }
+    .draw-card-available:hover {
+      transform: translateY(-4px) scale(1.03);
+      border-color: #fde047;
+      box-shadow: 0 10px 24px rgba(253, 224, 71, 0.45);
+    }
+    .draw-card-highlight {
+      background: linear-gradient(145deg, #f59e0b, #e11d48) !important;
+      border: 3px solid #fef08a !important;
+      transform: scale(1.08) !important;
+      box-shadow: 0 0 28px rgba(253, 224, 71, 0.9) !important;
+    }
+    .draw-card-used {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1.5px dashed #475569;
+      opacity: 0.55;
+    }
+
+    /* Chế độ Sân khấu 16:9 cho Màn LED */
+    body.stage-16x9 {
+      overflow-x: hidden;
+    }
+    body.stage-16x9 header {
+      padding-top: 0.4rem !important;
+      padding-bottom: 0.4rem !important;
+    }
+    body.stage-16x9 #sync-badge,
+    body.stage-16x9 #btn-db-config,
+    body.stage-16x9 #led-quick-bar,
+    body.stage-16x9 #rubric-guide-box {
+      display: none !important;
+    }
+    body.stage-16x9 #arena-screen {
+      max-width: 1880px !important;
+      width: 100% !important;
+      padding: 0.75rem 1.5rem !important;
+      gap: 0.85rem !important;
+    }
+    body.stage-16x9 #stage-picture-img {
+      max-height: 52vh !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+  <div class="brocade-border"></div>
+
+  <!-- HEADER SỰ KIỆN -->
+  <header class="led-surface-box backdrop-blur-md border-b px-4 py-3 sticky top-0 z-40 shadow-xl">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 via-amber-500 to-emerald-500 p-0.5 shadow-lg shrink-0">
+          <div class="w-full h-full bg-slate-950 rounded-[14px] flex items-center justify-center">
+            <i data-lucide="flag" class="w-6 h-6 text-amber-400"></i>
+          </div>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="heading-font font-extrabold text-sm md:text-base text-white tracking-tight">
+              PART 3: FINISH LINE <span class="text-amber-400">• VỀ ĐÍCH (40 ĐIỂM)</span>
+            </span>
+            <span class="px-2.5 py-0.5 rounded-full bg-rose-500/20 border border-rose-400/40 text-rose-200 text-[10px] font-bold uppercase tracking-wider">
+              QĐ 1226/QĐ-SGDĐT
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-300">
+            Xem tranh tình huống & trả lời câu hỏi • Cuộc thi Học sinh Lào Cai giỏi tiếng Anh (2026–2027)
+          </p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div id="sync-badge" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700/80 text-xs font-semibold">
+          <span id="sync-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          <span id="sync-text" class="text-slate-200">Đang kết nối Firebase...</span>
+        </div>
+
+        <button onclick="toggleSound()" id="btn-sound-toggle" class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-amber-400 text-xs font-bold flex items-center gap-1.5 transition">
+          <i data-lucide="volume-2" class="w-4 h-4"></i>
+          <span class="hidden md:inline" id="sound-status-text">Âm thanh: Bật</span>
+        </button>
+
+        <button onclick="openLedThemeModal()" id="btn-led-theme" class="hidden px-3 py-1.5 rounded-xl bg-gradient-to-r from-pink-600 to-amber-500 hover:from-pink-500 hover:to-amber-400 text-white text-xs font-black items-center gap-1.5 shadow-lg transition">
+          <i data-lucide="palette" class="w-4 h-4"></i>
+          <span>Giao Diện LED</span>
+        </button>
+
+        <div id="user-role-badge" class="hidden items-center gap-2 px-3 py-1.5 rounded-xl bg-indigo-950/90 border border-indigo-600/60 text-xs font-bold text-indigo-100">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5 text-amber-400"></i>
+          <span id="current-role-label">Chưa đăng nhập</span>
+          <button onclick="logout()" class="ml-1 text-rose-400 hover:text-rose-300 underline text-[11px]">Thoát</button>
+        </div>
+
+        <button id="btn-db-config" onclick="openFirebaseModal()" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-amber-300 flex items-center gap-1.5 transition">
+          <i data-lucide="database" class="w-3.5 h-3.5"></i> <span class="hidden sm:inline">Cấu hình DB</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MÀN HÌNH ĐĂNG NHẬP PHẦN 3 ==================== -->
+  <section id="login-screen" class="flex-1 flex items-center justify-center p-4 md:p-6">
+    <div class="max-w-5xl w-full grid grid-cols-1 lg:grid-cols-12 glass-card rounded-3xl overflow-hidden shadow-2xl border border-slate-700/60">
+      <div class="lg:col-span-5 bg-gradient-to-br from-slate-900 via-indigo-950 to-rose-950/80 p-7 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-slate-800">
+        <div class="space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
+            <i data-lucide="image" class="w-3.5 h-3.5"></i> Part 3: Finish Line • 12 Tranh Tình Huống
+          </div>
+          <h1 class="heading-font text-2xl md:text-3xl font-extrabold text-white leading-tight">
+            Picture Situation &amp; <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400">Presentation</span>
+          </h1>
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Hệ thống điều hành <strong>Phần 3: Về đích (40 điểm)</strong> chuẩn Quyết định 1226/QĐ-SGDĐT:
+            bốc thăm ngẫu nhiên 12 tranh không hoàn lại, trình chiếu ảnh + tình huống + 3 yêu cầu câu hỏi, đồng hồ kép <strong>01 phút chuẩn bị</strong> &amp; <strong>01 phút trình bày</strong> (báo hiệu ở giây thứ 10) và phiếu chấm điểm trực tuyến cho Ban Giám khảo.
+          </p>
+
+          <div class="pt-2 space-y-2">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-amber-300/90">Truy cập nhanh (Dùng thử / Demo):</p>
+            <button onclick="quickDemoLogin('ADMIN')" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs text-left flex items-center justify-between shadow-lg transition">
+              <span>🎙️ MC / Ban Tổ Chức (Bốc thăm, Nạp ảnh &amp; Điều giờ)</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <button onclick="quickDemoLogin('PROJECTOR')" class="w-full py-2.5 px-4 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs text-left flex items-center justify-between shadow-lg transition">
+              <span>📺 Màn Hình Chiếu LED Sân Khấu (Tranh, Câu hỏi &amp; Đồng hồ)</span>
+              <i data-lucide="monitor" class="w-4 h-4"></i>
+            </button>
+            <button onclick="quickDemoLogin('JUDGE_1')" class="w-full py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs text-left flex items-center justify-between shadow-lg transition">
+              <span>⚖️ Giám Khảo 01 (Chấm điểm 15 + 15 + 10 = 40đ)</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+            <button onclick="quickDemoLogin('TEAM_VIEW')" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs text-left flex items-center justify-between shadow-lg transition">
+              <span>🎓 Màn Hình Theo Dõi Của Đội Thi (Xem đề &amp; Giờ)</span>
+              <i data-lucide="eye" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="pt-5 text-[11px] text-slate-400 border-t border-white/10 mt-6 flex items-center justify-between">
+          <span>Sở GD&amp;ĐT Tỉnh Lào Cai</span>
+          <span class="text-emerald-400 font-semibold">● 6 Chủ đề × 2 Tranh = 12 Tranh</span>
+        </div>
+      </div>
+
+      <!-- Cột phải: Đăng nhập chính thức -->
+      <div class="lg:col-span-7 p-7 md:p-8 flex flex-col justify-center space-y-5 bg-slate-950/60">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-rose-400">Official Finish Line Portal</span>
+          <h2 class="heading-font text-xl md:text-2xl font-extrabold text-white mt-0.5">Đăng Nhập Phòng Thi Phần 3</h2>
+          <p class="text-xs text-slate-400 mt-1">Chọn đúng vai trò của máy tính (MC, Màn chiếu LED, Giám khảo 1–5 hoặc Màn hình Đội thi).</p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">1. Chọn Tài Khoản / Vai Trò:</label>
+            <select id="login-role-select" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-3 text-sm font-bold text-white focus:outline-none focus:border-amber-400">
+              <optgroup label="BAN TỔ CHỨC &amp; SÂN KHẤU">
+                <option value="ADMIN">Ban Tổ Chức / MC Điều Hành</option>
+                <option value="PROJECTOR">Màn Hình Chiếu Hội Trường (Projector / LED)</option>
+                <option value="TEAM_VIEW">Màn Hình Theo Dõi Dành Cho Đội Thi</option>
+              </optgroup>
+              <optgroup label="HỘI ĐỒNG BAN GIÁM KHẢO (CHẤM ĐỘC LẬP &amp; TÍNH TRUNG BÌNH)">
+                <option value="JUDGE_1">Giám Khảo 01 (Judge 01)</option>
+                <option value="JUDGE_2">Giám Khảo 02 (Judge 02)</option>
+                <option value="JUDGE_3">Giám Khảo 03 (Judge 03)</option>
+                <option value="JUDGE_4">Giám Khảo 04 (Judge 04)</option>
+                <option value="JUDGE_5">Giám Khảo 05 (Judge 05)</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-300 mb-1.5">2. Mật Khẩu Phân Quyền (PIN):</label>
+            <input type="password" id="login-password-input" placeholder="Nhập mã PIN..." onkeydown="if(event.key==='Enter') handleLogin()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3.5 py-3 text-sm font-mono text-amber-300 focus:outline-none focus:border-amber-400">
+            <div class="mt-2.5 p-3 rounded-xl bg-slate-900/90 border border-slate-800 text-[11px] text-slate-400 space-y-1">
+              <p>• MC / Admin: <code class="text-amber-300 font-bold">btc2026</code> &nbsp;|&nbsp; Màn hình LED: <code class="text-sky-300 font-bold">led2026</code> &nbsp;|&nbsp; Màn hình Đội thi: <code class="text-emerald-300 font-bold">doi2026</code></p>
+              <p>• Giám khảo 01 → 05: <code class="text-indigo-300 font-bold">gk01</code>, <code class="text-indigo-300 font-bold">gk02</code>, <code class="text-indigo-300 font-bold">gk03</code>, <code class="text-indigo-300 font-bold">gk04</code>, <code class="text-indigo-300 font-bold">gk05</code></p>
+            </div>
+          </div>
+
+          <button onclick="handleLogin()" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-sm shadow-lg transition flex items-center justify-center gap-2">
+            <i data-lucide="log-in" class="w-4 h-4"></i> VÀO PHÒNG THI PHẦN 3
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== KHU VỰC THI CHÍNH PHẦN 3 ==================== -->
+  <main id="arena-screen" class="hidden max-w-7xl w-full mx-auto px-4 py-5 flex-1 space-y-5">
+
+    <!-- THANH CHỌN NHANH SÂN KHẤU 16:9 CHO LED & MC -->
+    <div id="led-quick-bar" class="hidden glass-card rounded-xl px-4 py-2 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2 font-bold text-amber-300">
+        <i data-lucide="monitor" class="w-4 h-4"></i>
+        <span>Tùy chọn trình chiếu Sân khấu:</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="toggleStage16x9Mode()" class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-black transition">
+          🖥️ Chế độ Sân Khấu 16:9 (Toàn màn hình)
+        </button>
+        <button onclick="openLedThemeModal()" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition">
+          🎨 Đổi màu nền &amp; cỡ chữ LED
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== BẢNG ĐIỀU KHIỂN DÀNH CHO MC / ADMIN ==================== -->
+    <div id="admin-control-panel" class="hidden glass-card border-2 border-amber-500/60 rounded-2xl p-4 shadow-xl space-y-4">
+      <!-- Hàng 1: Chọn Cấp học, Quản lý Bộ 12 Tranh & Thứ tự 10 Đội -->
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-xs uppercase flex items-center gap-1">
+            <i data-lucide="sliders" class="w-3.5 h-3.5"></i> Điều Hành MC - Phần 3
+          </span>
+          <select id="admin-level-select" onchange="adminChangeLevel()" class="rounded-lg bg-slate-900 border border-slate-700 px-3 py-1.5 text-xs font-bold text-amber-300">
+            <option value="THPT">Cấp THPT (Quan điểm • Lý giải • Giải pháp)</option>
+            <option value="THCS">Cấp THCS (Quan điểm • Lý giải • Giải pháp)</option>
+            <option value="TH">Cấp Tiểu học (Lựa chọn • Lý giải • Liên hệ bản thân)</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="openQuestionBankModal()" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-500 hover:to-blue-500 text-white text-xs font-black flex items-center gap-1.5 shadow-md">
+            <i data-lucide="image-plus" class="w-3.5 h-3.5"></i> Quản Lý Bộ 12 Tranh &amp; Câu Hỏi (Thêm Ảnh/Text)
+          </button>
+          <button onclick="openTeamsOrderModal()" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-600 text-white text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="users" class="w-3.5 h-3.5"></i> Thứ Tự 10 Đội Thi
+          </button>
+          <button onclick="exportPart3JSON()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Xuất Đề JSON
+          </button>
+          <label class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i> Nạp JSON
+            <input type="file" accept=".json" onchange="importPart3JSON(event)" class="hidden">
+          </label>
+          <button onclick="adminResetPart3()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Phần 3
+          </button>
+        </div>
+      </div>
+
+      <!-- Hàng 2: Chọn Đội thi đang lên sân khấu & Bốc thăm ngẫu nhiên 12 Tranh -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 bg-slate-950/85 p-3.5 rounded-xl border border-slate-800 items-center">
+        <div class="lg:col-span-4 space-y-1.5">
+          <label class="block text-[11px] font-bold uppercase text-sky-400">Bước 1: Chọn Đội Thi Lên Sân Khấu (Theo thứ tự bốc thăm):</label>
+          <select id="admin-active-team-select" onchange="adminSelectActiveTeam()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-black text-white"></select>
+        </div>
+
+        <div class="lg:col-span-8 flex flex-wrap items-center gap-2.5">
+          <div class="w-full text-[11px] font-bold uppercase text-amber-400">Bước 2: Bốc thăm ngẫu nhiên 01 tranh (không hoàn lại) &amp; Điều khiển 2 đồng hồ chuẩn 60s:</div>
+
+          <button onclick="adminRandomDrawPicture()" id="btn-random-draw" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-rose-600 to-pink-600 hover:from-rose-500 hover:to-pink-500 text-white text-xs font-black shadow-lg flex items-center gap-1.5 transition">
+            <i data-lucide="shuffle" class="w-4 h-4"></i> BỐC THĂM NGẪU NHIÊN TRANH
+          </button>
+
+          <button onclick="adminShowDrawBoard()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-xs font-bold flex items-center gap-1.5">
+            <i data-lucide="grid" class="w-4 h-4"></i> Hiện Bảng 12 Thẻ Bốc Thăm
+          </button>
+
+          <button onclick="adminStartTimerPhase('PREP')" id="btn-start-prep" class="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black shadow-lg flex items-center gap-1.5 transition">
+            <i data-lucide="edit-3" class="w-4 h-4"></i> BẮT ĐẦU 01 PHÚT CHUẨN BỊ (60s)
+          </button>
+
+          <button onclick="adminStartTimerPhase('SPEAK')" id="btn-start-speak" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow-lg flex items-center gap-1.5 transition">
+            <i data-lucide="mic" class="w-4 h-4"></i> BẮT ĐẦU 01 PHÚT TRÌNH BÀY (60s)
+          </button>
+
+          <button onclick="adminStopTimerPhase()" class="px-3 py-2.5 rounded-xl bg-slate-800 hover:bg-rose-900 text-rose-300 border border-rose-700/60 text-xs font-bold flex items-center gap-1">
+            <i data-lucide="square" class="w-3.5 h-3.5"></i> Dừng Giờ
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== KHU VỰC SÂN KHẤU CHÍNH (8 CỘT TRÁI + 4 CỘT PHẢI) ==================== -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- CỘT TRÁI (8 CỘT): MÀN CHIẾU BỐC THĂM 12 TRANH HOẶC TRÌNH CHIẾU TRANH & CÂU HỎI -->
+      <div class="lg:col-span-8 space-y-5">
+
+        <!-- THANH TRẠNG THÁI ĐỘI THI & ĐỒNG HỒ ĐẾM NGƯỢC KÉP (CHUẨN BỊ 60s / TRÌNH BÀY 60s) -->
+        <div id="stage-timer-card" class="glass-card border-2 rounded-2xl p-4 md:p-5 shadow-xl flex flex-wrap items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="stage-phase-badge" class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider">
+                READY • SẴN SÀNG BỐC THĂM
+              </span>
+              <span id="stage-picture-badge" class="px-2.5 py-1 rounded-lg bg-indigo-950 border border-indigo-500/50 text-indigo-200 text-xs font-bold">
+                Chưa chọn tranh
+              </span>
+            </div>
+            <h2 id="stage-active-team-name" class="heading-font text-xl md:text-2xl font-black text-white pt-0.5">
+              Đội 01 - THPT Chuyên Lào Cai
+            </h2>
+            <p id="stage-phase-instruction" class="text-xs text-slate-300">
+              MC mời đội thi lên sân khấu bốc thăm ngẫu nhiên 01 tranh trong bộ 12 tranh tình huống.
+            </p>
+          </div>
+
+          <!-- ĐỒNG HỒ ĐẾM NGƯỢC LỚN CHO SÂN KHẤU -->
+          <div id="timer-box-container" class="flex items-center gap-3 bg-slate-950 px-5 py-3 rounded-2xl border-2 border-slate-700 shadow-inner">
+            <div class="text-right">
+              <span id="timer-phase-label" class="block text-[11px] font-black uppercase tracking-wider text-amber-400">THỜI GIAN</span>
+              <span id="timer-alert-sub" class="block text-[10px] text-slate-400">Báo hiệu ở 10s cuối</span>
+            </div>
+            <span id="countdown-display" class="mono text-4xl md:text-5xl font-black text-amber-400">01:00</span>
+          </div>
+        </div>
+
+        <!-- MÀN HÌNH 1: BẢNG BỐC THĂM 12 TRANH NGẪU NHIÊN (HIỆN KHI CHƯA CHỌN TRANH HOẶC ĐANG BỐC THĂM) -->
+        <div id="draw-board-panel" class="glass-card rounded-2xl p-5 shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <h3 class="heading-font font-extrabold text-base text-white flex items-center gap-2">
+                <i data-lucide="layout-grid" class="w-5 h-5 text-amber-400"></i> BỘ 12 TRANH TÌNH HUỐNG (6 CHỦ ĐỀ × 2 TRANH)
+              </h3>
+              <p class="text-xs text-slate-300 mt-0.5">Tranh đã bốc sẽ được đánh dấu và không đưa trở lại bộ đề.</p>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
+              Còn lại: <strong id="remaining-pics-count">12</strong> / 12 tranh
+            </span>
+          </div>
+
+          <div id="draw-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- MÀN HÌNH 2: TRÌNH CHIẾU TRANH + TÌNH HUỐNG + 3 YÊU CẦU CÂU HỎI (HIỆN TRONG SUỐT 1 PHÚT CHUẨN BỊ & 1 PHÚT TRÌNH BÀY) -->
+        <div id="stage-presentation-panel" class="hidden glass-card rounded-2xl p-5 shadow-xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div class="flex items-center gap-2">
+              <span id="present-pic-number" class="px-3 py-1 rounded-lg bg-rose-600 text-white font-black text-xs uppercase">PICTURE #01</span>
+              <span id="present-pic-topic" class="px-3 py-1 rounded-lg bg-amber-500/20 border border-amber-400/40 text-amber-300 font-bold text-xs">Topic: Local Tourism</span>
+            </div>
+            <span class="text-xs text-slate-300 font-semibold">
+              Cả 02 thí sinh trong đội cùng trình bày với thời lượng tương đương (~30s/thí sinh)
+            </span>
+          </div>
+
+          <!-- Khung Hình Ảnh Minh Họa Tình Huống -->
+          <div class="led-surface-box rounded-2xl border p-3 flex flex-col items-center justify-center bg-slate-950/70">
+            <img id="stage-picture-img" src="" alt="Situation Picture" class="max-h-[380px] w-auto rounded-xl object-contain shadow-2xl border border-slate-700/70" />
+          </div>
+
+          <!-- Khung Nội Dung Tình Huống & Câu Hỏi Gồm 03 Yêu Cầu -->
+          <div class="led-surface-box rounded-2xl border p-4 md:p-5 space-y-3">
+            <div>
+              <span class="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-sky-400 mb-1">
+                <i data-lucide="message-square" class="w-4 h-4"></i> SITUATION (TÌNH HUỐNG):
+              </span>
+              <p id="stage-situation-text" class="text-base md:text-lg font-semibold text-white leading-relaxed"></p>
+            </div>
+
+            <div class="pt-3 border-t border-slate-700/70">
+              <span class="inline-flex items-center gap-1.5 text-xs font-black uppercase tracking-wider text-amber-400 mb-1.5">
+                <i data-lucide="help-circle" class="w-4 h-4"></i> QUESTION &amp; 3 REQUIREMENTS (CÂU HỎI GỒM 03 YÊU CẦU):
+              </span>
+              <div id="stage-question-text" class="text-base md:text-lg font-bold text-amber-100 leading-relaxed whitespace-pre-line"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== PHIẾU CHẤM ĐIỂM DÀNH RIÊNG CHO BAN GIÁM KHẢO ==================== -->
+        <div id="judge-scoring-panel" class="hidden glass-card border-2 border-indigo-400/60 rounded-2xl p-5 shadow-2xl space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded bg-indigo-500 text-white text-[11px] font-black uppercase">PHIẾU CHẤM ĐIỂM BAN GIÁM KHẢO</span>
+              <h3 class="heading-font text-lg font-extrabold text-white mt-1" id="judge-scoring-title">Chấm điểm: Đội 01</h3>
+            </div>
+            <div class="text-right">
+              <span class="block text-[11px] text-slate-300">Tổng điểm phiếu của bạn:</span>
+              <span id="judge-my-total-display" class="mono text-3xl font-black text-emerald-400">0.0 / 40</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <!-- Tiêu chí 1: Nội dung (15đ) -->
+            <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-2">
+              <div class="flex justify-between items-center">
+                <label class="text-xs font-extrabold text-sky-400">1. Nội dung &amp; Đáp ứng 3 yêu cầu</label>
+                <span class="text-xs font-black text-white">Tối đa 15đ</span>
+              </div>
+              <p id="judge-c1-desc" class="text-[11px] text-slate-400">Nêu quan điểm, lý giải hợp lý và đề xuất giải pháp thiết thực.</p>
+              <input type="number" id="judge-score-c1" min="0" max="15" step="0.5" value="0" oninput="recalcJudgeLiveTotal()"
+                class="w-full rounded-xl bg-slate-900 border-2 border-sky-500/60 px-3 py-2 text-lg mono font-black text-white text-center focus:outline-none focus:border-amber-400">
+            </div>
+
+            <!-- Tiêu chí 2: Sử dụng tiếng Anh (15đ) -->
+            <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-2">
+              <div class="flex justify-between items-center">
+                <label class="text-xs font-extrabold text-amber-400">2. Khả năng sử dụng Tiếng Anh</label>
+                <span class="text-xs font-black text-white">Tối đa 15đ</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Ngữ pháp, từ vựng, phát âm, ngữ điệu, độ trôi chảy của cả 02 thí sinh.</p>
+              <input type="number" id="judge-score-c2" min="0" max="15" step="0.5" value="0" oninput="recalcJudgeLiveTotal()"
+                class="w-full rounded-xl bg-slate-900 border-2 border-amber-500/60 px-3 py-2 text-lg mono font-black text-white text-center focus:outline-none focus:border-amber-400">
+            </div>
+
+            <!-- Tiêu chí 3: Trình bày & Phối hợp (10đ) -->
+            <div class="p-3.5 rounded-xl bg-slate-950/90 border border-slate-800 space-y-2">
+              <div class="flex justify-between items-center">
+                <label class="text-xs font-extrabold text-emerald-400">3. Trình bày &amp; Phối hợp 2 HS</label>
+                <span class="text-xs font-black text-white">Tối đa 10đ</span>
+              </div>
+              <p class="text-[11px] text-slate-400">Tự tin, tương tác, phân bổ thời lượng tương đương giữa 02 thí sinh.</p>
+              <input type="number" id="judge-score-c3" min="0" max="10" step="0.5" value="0" oninput="recalcJudgeLiveTotal()"
+                class="w-full rounded-xl bg-slate-900 border-2 border-emerald-500/60 px-3 py-2 text-lg mono font-black text-white text-center focus:outline-none focus:border-amber-400">
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+            <span id="judge-save-status" class="text-xs text-emerald-300 font-semibold"></span>
+            <button onclick="submitJudgeScore()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-black text-xs shadow-lg flex items-center gap-2 transition">
+              <i data-lucide="check-circle" class="w-4 h-4"></i> GỬI ĐIỂM CHẤM VỀ BAN TỔ CHỨC
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- CỘT PHẢI (4 CỘT): BẢNG ĐIỂM TỔNG HỢP PHẦN 3 (40 ĐIỂM) & THỂ LỆ -->
+      <div class="lg:col-span-4 glass-card rounded-2xl p-5 shadow-xl space-y-4 sticky top-20">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h3 class="heading-font font-extrabold text-sm text-white flex items-center gap-2">
+            <i data-lucide="trophy" class="w-4 h-4 text-amber-400"></i> BẢNG ĐIỂM PHẦN 3 (TB BGK)
+          </h3>
+          <span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-200 text-[11px] font-bold">Max: 40 pts</span>
+        </div>
+
+        <div id="scoreboard-list" class="space-y-2"></div>
+
+        <div id="rubric-guide-box" class="p-3.5 rounded-xl led-surface-box border text-[11px] space-y-1.5">
+          <p class="font-bold text-slate-200 flex items-center gap-1.5">
+            <i data-lucide="book-open" class="w-3.5 h-3.5 text-amber-400"></i> Quy định &amp; Thang điểm Phần 3:
+          </p>
+          <p>• Thời gian: <strong>01 phút chuẩn bị</strong> (ghi chú trên giấy BTC cấp) + <strong>01 phút trình bày</strong> (báo hiệu khi còn 10 giây).</p>
+          <p>• Yêu cầu: Cả 02 thí sinh trong đội cùng nói với thời lượng tương đương; dừng khi có hiệu lệnh hết giờ.</p>
+          <p>• Nội dung &amp; đáp ứng 3 yêu cầu: <strong class="text-sky-400">15 điểm</strong>.</p>
+          <p>• Khả năng sử dụng tiếng Anh: <strong class="text-amber-400">15 điểm</strong>.</p>
+          <p>• Kỹ năng trình bày &amp; phối hợp 2 thí sinh: <strong class="text-emerald-400">10 điểm</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== MODAL QUẢN LÝ BỘ 12 TRANH & CÂU HỎI (THÊM ẢNH + TEXT) ==================== -->
+  <div id="question-bank-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-5xl w-full p-6 shadow-2xl space-y-4 my-6">
+      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+        <div>
+          <h3 class="font-extrabold text-base text-white flex items-center gap-2">
+            <i data-lucide="image-plus" class="w-5 h-5 text-amber-400"></i> Quản Lý Bộ 12 Tranh Tình Huống &amp; Câu Hỏi (Thêm Ảnh &amp; Text)
+          </h3>
+          <p class="text-[11px] text-slate-400 mt-0.5">
+            Chuẩn Thể lệ: 06 nhóm chủ đề (Học tập, Quan hệ bạn bè, Gia đình, Xã hội, Văn hóa, Du lịch địa phương) × 02 tranh = 12 tranh. Hỗ trợ tải ảnh trực tiếp từ máy hoặc dán URL ảnh.
+          </p>
+        </div>
+        <button onclick="closeQuestionBankModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <!-- Thanh chọn tranh 1 -> 12 + Nút thêm tranh mới -->
+      <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-950 p-3 rounded-xl border border-slate-800">
+        <div id="modal-pic-tabs" class="flex flex-wrap gap-1.5"></div>
+        <div class="flex items-center gap-2">
+          <button onclick="addNewPictureItem()" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Thêm Tranh Mới
+          </button>
+          <button onclick="deleteCurrentEditingPicture()" id="btn-delete-pic" class="px-3 py-1.5 rounded-lg bg-rose-900/80 hover:bg-rose-700 text-rose-200 text-xs font-bold flex items-center gap-1">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Xóa Tranh Này
+          </button>
+        </div>
+      </div>
+
+      <!-- Form chỉnh sửa chi tiết Tranh đang chọn (Ảnh + Chủ đề + Tình huống + Câu hỏi 3 yêu cầu) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 bg-slate-950/70 p-4 rounded-2xl border border-slate-800">
+        <!-- Cột trái: Tải ảnh lên & Xem trước -->
+        <div class="lg:col-span-5 space-y-3">
+          <label class="block text-xs font-bold text-amber-300 uppercase">1. Hình Ảnh Minh Họa Tình Huống:</label>
+
+          <div class="rounded-xl border-2 border-dashed border-slate-700 bg-slate-900/90 p-3 flex flex-col items-center justify-center min-h-[210px] relative overflow-hidden">
+            <img id="edit-pic-preview" src="" alt="Preview" class="max-h-[195px] w-auto rounded-lg object-contain shadow-md" />
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <label class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-black text-center cursor-pointer flex items-center justify-center gap-1.5 transition">
+              <i data-lucide="upload-cloud" class="w-4 h-4"></i> Tải Ảnh Từ Máy Tính (JPG/PNG)
+              <input type="file" accept="image/*" onchange="handlePictureFileUpload(event)" class="hidden">
+            </label>
+          </div>
+
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">Hoặc dán đường dẫn ảnh trực tuyến (URL):</label>
+            <input type="text" id="edit-pic-url" oninput="onEditPicUrlInput()" placeholder="https://..." class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-1.5 text-xs text-emerald-300 font-mono focus:outline-none focus:border-amber-400">
+          </div>
+        </div>
+
+        <!-- Cột phải: Chủ đề, Tình huống & Câu hỏi 3 yêu cầu -->
+        <div class="lg:col-span-7 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-sky-400 mb-1">2. Nhóm Chủ Đề (6 chủ đề chuẩn):</label>
+              <select id="edit-pic-topic" onchange="syncCurrentEditingPicToBuffer()" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-bold text-white">
+                <option value="Study & School Life (Học tập)">1. Study &amp; School Life (Học tập)</option>
+                <option value="Friendship & Peer Relations (Quan hệ bạn bè)">2. Friendship &amp; Peer Relations (Quan hệ bạn bè)</option>
+                <option value="Family Life (Gia đình)">3. Family Life (Gia đình)</option>
+                <option value="Social Issues & Community (Xã hội)">4. Social Issues &amp; Community (Xã hội)</option>
+                <option value="Cultural Heritage & Arts (Văn hóa)">5. Cultural Heritage &amp; Arts (Văn hóa)</option>
+                <option value="Local Tourism & Lao Cai (Du lịch địa phương)">6. Local Tourism &amp; Lao Cai (Du lịch địa phương)</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-300 mb-1">Tên gọi / Mã thẻ tranh:</label>
+              <input type="text" id="edit-pic-title" oninput="syncCurrentEditingPicToBuffer()" placeholder="Ví dụ: Picture 01 - Sa Pa Homestay" class="w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 text-xs font-bold text-white">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-emerald-400 mb-1">3. Nội Dung Tình Huống (Tiếng Anh - MC đọc 01 lần):</label>
+            <textarea id="edit-pic-situation" rows="3" oninput="syncCurrentEditingPicToBuffer()" placeholder="Describe the situation shown in the picture..." class="w-full rounded-xl bg-slate-900 border border-slate-700 p-2.5 text-xs text-white leading-relaxed focus:outline-none focus:border-emerald-400"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-amber-400 mb-1">4. Câu Hỏi Gồm 03 Yêu Cầu (Tiếng Anh):</label>
+            <textarea id="edit-pic-question" rows="4" oninput="syncCurrentEditingPicToBuffer()" placeholder="1. State your opinion / choice...&#10;2. Explain your reasons...&#10;3. Propose practical solutions / relate to yourself..." class="w-full rounded-xl bg-slate-900 border border-slate-700 p-2.5 text-xs text-amber-100 leading-relaxed focus:outline-none focus:border-amber-400"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800">
+        <button onclick="resetDefault12Pictures()" class="text-xs text-rose-400 hover:underline font-semibold">Khôi phục bộ 12 tranh mẫu mặc định</button>
+        <div class="flex gap-2">
+          <button onclick="closeQuestionBankModal()" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-semibold text-slate-300">Đóng</button>
+          <button onclick="saveQuestionBankChanges()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black shadow-lg">LƯU &amp; ĐỒNG BỘ BỘ TRANH LÊN HỆ THỐNG</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CẬP NHẬT DANH SÁCH & THỨ TỰ 10 ĐỘI THI -->
+  <div id="teams-order-modal" class="hidden fixed inset-0 bg-black/85 backdrop-blur-sm z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 my-8">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-extrabold text-base text-white flex items-center gap-2">
+          <i data-lucide="users" class="w-5 h-5 text-amber-400"></i> Danh Sách &amp; Thứ Tự Thi Đấu Của 10 Đội
+        </h3>
+        <button onclick="closeTeamsOrderModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div id="teams-order-inputs" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[55vh] overflow-y-auto pr-1"></div>
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
+        <button onclick="closeTeamsOrderModal()" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-semibold text-slate-300">Đóng</button>
+        <button onclick="saveTeamsOrder()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black">Lưu Danh Sách Đội</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CẤU HÌNH FIREBASE -->
+  <div id="firebase-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-extrabold text-base text-white flex items-center gap-2">
+          <i data-lucide="cloud" class="w-5 h-5 text-amber-400"></i> Kết Nối Firebase Realtime Database (Phần 3)
+        </h3>
+        <button onclick="closeFirebaseModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <p class="text-xs text-slate-300">Dữ liệu Phần 3 được lưu ở nhánh riêng <code class="text-amber-300">finishline_laocai_2026_v1</code> nên không xung đột với Phần 2.</p>
+      <div>
+        <label class="block text-xs font-bold text-slate-300 mb-1">Firebase Database URL:</label>
+        <input type="text" id="input-firebase-url" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3.5 py-2.5 text-xs font-mono text-emerald-300">
+      </div>
+      <div class="flex justify-between items-center pt-2">
+        <button onclick="resetDefaultFirebaseUrl()" class="text-xs text-amber-400 hover:underline">Khôi phục URL mặc định</button>
+        <div class="flex gap-2">
+          <button onclick="closeFirebaseModal()" class="px-4 py-2 rounded-xl border border-slate-700 text-xs font-semibold text-slate-300">Đóng</button>
+          <button onclick="saveFirebaseConfig()" class="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-black">Lưu &amp; Kết Nối</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL TÙY CHỈNH MÀU SẮC MÀN LED -->
+  <div id="led-theme-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="font-extrabold text-base text-white flex items-center gap-2">
+          <i data-lucide="palette" class="w-5 h-5 text-amber-400"></i> Tùy Chỉnh Giao Diện Màn Chiếu LED
+        </h3>
+        <button onclick="closeLedThemeModal()" class="text-slate-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="applyLedPreset('ROYAL_BLUE')" class="p-3 rounded-xl bg-blue-900 hover:bg-blue-800 border border-sky-400 text-left">
+          <span class="block text-xs font-black text-white">🌌 Xanh Hoàng Gia</span>
+          <span class="text-[10px] text-sky-200">Tương phản cao cho LED</span>
+        </button>
+        <button onclick="applyLedPreset('LAOCAI_FESTIVAL')" class="p-3 rounded-xl bg-rose-900 hover:bg-rose-800 border border-amber-400 text-left">
+          <span class="block text-xs font-black text-white">🏔️ Đỏ Thổ Cẩm Lào Cai</span>
+          <span class="text-[10px] text-amber-200">Trang trọng, rực rỡ</span>
+        </button>
+        <button onclick="applyLedPreset('DAYLIGHT_LIGHT')" class="p-3 rounded-xl bg-slate-100 hover:bg-white border border-slate-400 text-left">
+          <span class="block text-xs font-black text-slate-900">☀️ Nền Sáng Hội Trường</span>
+          <span class="text-[10px] text-slate-600">Chống chói đèn sân khấu</span>
+        </button>
+        <button onclick="applyLedPreset('EMERALD_FANSIPAN')" class="p-3 rounded-xl bg-emerald-900 hover:bg-emerald-800 border border-emerald-400 text-left">
+          <span class="block text-xs font-black text-white">🌲 Xanh Fansipan</span>
+          <span class="text-[10px] text-emerald-200">Dịu mắt, hiện đại</span>
+        </button>
+      </div>
+      <div class="flex justify-end pt-2">
+        <button onclick="closeLedThemeModal()" class="px-5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-black">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== CẤU HÌNH FIREBASE & PHÂN QUYỀN ====================
+    const DEFAULT_FIREBASE_URL = 'https://hsgenglish-a2c68-default-rtdb.asia-southeast1.firebasedatabase.app';
+    const DB_ROOT_PATH = 'finishline_laocai_2026_v1';
+
+    const ROLE_PINS = {
+      ADMIN: 'btc2026',
+      PROJECTOR: 'led2026',
+      TEAM_VIEW: 'doi2026',
+      JUDGE_1: 'gk01',
+      JUDGE_2: 'gk02',
+      JUDGE_3: 'gk03',
+      JUDGE_4: 'gk04',
+      JUDGE_5: 'gk05'
+    };
+
+    // Tạo ảnh minh họa SVG sắc nét mặc định cho 12 tranh (khi chưa upload ảnh thật)
+    function makeIllustrationSvg(num, title, subtitle, bg1, bg2) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="${bg1}"/>
+            <stop offset="100%" stop-color="${bg2}"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="450" rx="24" fill="url(#g)"/>
+        <circle cx="680" cy="95" r="55" fill="#fde047" fill-opacity="0.25"/>
+        <path d="M0 360 L190 210 L350 320 L530 160 L800 370 L800 450 L0 450 Z" fill="#0f172a" fill-opacity="0.35"/>
+        <rect x="44" y="40" width="160" height="38" rx="19" fill="#0f172a" fill-opacity="0.65"/>
+        <text x="124" y="65" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#fde047" text-anchor="middle">PICTURE #${String(num).padStart(2, '0')}</text>
+        <text x="400" y="215" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#ffffff" text-anchor="middle">${title}</text>
+        <text x="400" y="260" font-family="Arial, sans-serif" font-size="20" fill="#e2e8f0" text-anchor="middle">${subtitle}</text>
+        <text x="400" y="410" font-family="Arial, sans-serif" font-size="14" fill="#cbd5e1" text-anchor="middle">(Ban Tổ Chức có thể thay thế bằng ảnh thật của tình huống trong mục Quản Lý Bộ 12 Tranh)</text>
+      </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    // Bộ 12 tranh tình huống mẫu chuẩn 6 chủ đề x 2 tranh theo Thể lệ QĐ 1226
+    function createDefault12Pictures() {
+      const items = [
+        {
+          id: 1, topic: 'Study & School Life (Học tập)', title: 'Picture 01 - AI Tools in Learning',
+          imageUrl: makeIllustrationSvg(1, 'AI Tools & Self-Study', 'Study & School Life • Theme 01', '#1e3a8a', '#0f766e'),
+          situation: 'Many high school students nowadays rely heavily on AI chatbots to complete their English essays and homework instead of thinking independently.',
+          question: '1. State your opinion on students using AI tools for school assignments.\n2. Explain the reasons for your viewpoint.\n3. Propose practical solutions for students to use AI responsibly in learning.'
+        },
+        {
+          id: 2, topic: 'Study & School Life (Học tập)', title: 'Picture 02 - English Speaking Club',
+          imageUrl: makeIllustrationSvg(2, 'School English Club', 'Study & School Life • Theme 01', '#1d4ed8', '#4338ca'),
+          situation: 'Some students feel shy and afraid of making grammar mistakes, so they rarely speak English during group discussions or extracurricular clubs.',
+          question: '1. Share your viewpoint on overcoming the fear of speaking English.\n2. Explain why confidence matters more than perfection in communication.\n3. Suggest practical ways schools and students can make English practice more engaging.'
+        },
+        {
+          id: 3, topic: 'Friendship & Peer Relations (Quan hệ bạn bè)', title: 'Picture 03 - Cyberbullying Among Teens',
+          imageUrl: makeIllustrationSvg(3, 'Kindness Online & Offline', 'Friendship & Peer Relations • Theme 02', '#7e22ce', '#be123c'),
+          situation: 'A classmate is being mocked in a group chat on social media because of their highland accent and traditional outfit.',
+          question: '1. Express your viewpoint on cyberbullying and peer discrimination.\n2. Explain the negative impacts of such behavior on students.\n3. Propose specific actions you and your friends can take to support the classmate.'
+        },
+        {
+          id: 4, topic: 'Friendship & Peer Relations (Quan hệ bạn bè)', title: 'Picture 04 - Peer Pressure',
+          imageUrl: makeIllustrationSvg(4, 'Positive Peer Support', 'Friendship & Peer Relations • Theme 02', '#6d28d9', '#0369a1'),
+          situation: 'A group of close friends invites you to skip an afternoon review class to play online games at an internet cafe before the provincial exam.',
+          question: '1. State your stance on how to handle negative peer pressure.\n2. Explain the consequences of prioritizing short-term fun over academic goals.\n3. Suggest ways to say "no" politely while keeping good friendships.'
+        },
+        {
+          id: 5, topic: 'Family Life (Gia đình)', title: 'Picture 05 - Smartphones at Dinner',
+          imageUrl: makeIllustrationSvg(5, 'Quality Family Time', 'Family Life • Theme 03', '#b45309', '#991b1b'),
+          situation: 'During family meals, parents and children are all looking at their own smartphones instead of talking and sharing about their day.',
+          question: '1. Give your opinion on the use of digital devices during family time.\n2. Explain why face-to-face family communication is essential.\n3. Propose practical habits to strengthen family bonds in the digital age.'
+        },
+        {
+          id: 6, topic: 'Family Life (Gia đình)', title: 'Picture 06 - Generation Gap',
+          imageUrl: makeIllustrationSvg(6, 'Bridging Generation Gap', 'Family Life • Theme 03', '#c2410c', '#1e40af'),
+          situation: 'Parents want their child to choose a traditional career path, while the student is passionate about creative arts and tourism promotion.',
+          question: '1. Share your viewpoint on career choices between parents and teenagers.\n2. Explain the reasons behind this generation gap.\n3. Propose effective ways for children and parents to reach mutual understanding.'
+        },
+        {
+          id: 7, topic: 'Social Issues & Community (Xã hội)', title: 'Picture 07 - Plastic Waste in Highlands',
+          imageUrl: makeIllustrationSvg(7, 'Green & Clean Community', 'Social Issues & Community • Theme 04', '#065f46', '#0e7490'),
+          situation: 'After a crowded weekend festival in a highland town, plastic bottles and food wrappers are left scattered along streets and streams.',
+          question: '1. Express your viewpoint on littering at public events.\n2. Explain how plastic pollution harms local communities and ecosystems.\n3. Propose practical solutions for youth to promote green habits.'
+        },
+        {
+          id: 8, topic: 'Social Issues & Community (Xã hội)', title: 'Picture 08 - Youth Volunteering',
+          imageUrl: makeIllustrationSvg(8, 'Youth Community Service', 'Social Issues & Community • Theme 04', '#047857', '#1d4ed8'),
+          situation: 'High school students organize weekend classes to teach basic English and digital skills to children in remote mountainous villages.',
+          question: '1. State your opinion on student volunteer activities.\n2. Explain the benefits of volunteering for both the community and students.\n3. Suggest ideas to sustain meaningful youth volunteer projects in Lao Cai.'
+        },
+        {
+          id: 9, topic: 'Cultural Heritage & Arts (Văn hóa)', title: 'Picture 09 - Preserving Brocade & Khen',
+          imageUrl: makeIllustrationSvg(9, 'Ethnic Cultural Heritage', 'Cultural Heritage & Arts • Theme 05', '#be123c', '#b45309'),
+          situation: 'Fewer young people today know how to weave traditional brocade or play folk musical instruments of ethnic groups in Lao Cai.',
+          question: '1. Share your viewpoint on preserving traditional ethnic arts among youth.\n2. Explain why cultural identity is a priceless asset in modern society.\n3. Propose creative ways to bring traditional arts closer to young people.'
+        },
+        {
+          id: 10, topic: 'Cultural Heritage & Arts (Văn hóa)', title: 'Picture 10 - Cultural Exchange',
+          imageUrl: makeIllustrationSvg(10, 'Culture to the World', 'Cultural Heritage & Arts • Theme 05', '#9f1239', '#4338ca'),
+          situation: 'Students create short bilingual videos introducing traditional festivals and folk dances of Lao Cai on international social platforms.',
+          question: '1. State your opinion on promoting local culture through digital media.\n2. Explain how English helps share local heritage with international friends.\n3. Propose ideas to make cultural promotion content authentic and attractive.'
+        },
+        {
+          id: 11, topic: 'Local Tourism & Lao Cai (Du lịch địa phương)', title: 'Picture 11 - Sustainable Tourism in Sa Pa',
+          imageUrl: makeIllustrationSvg(11, 'Sustainable Tourism', 'Local Tourism & Lao Cai • Theme 06', '#0f766e', '#1e3a8a'),
+          situation: 'Rapid tourism growth in Sa Pa brings economic benefits, yet it also creates traffic congestion and pressure on natural landscapes.',
+          question: '1. Express your viewpoint on balancing tourism development and environmental protection.\n2. Explain why sustainable tourism is vital for Lao Cai\'s future.\n3. Propose solutions for tourists and local residents to protect tourist destinations.'
+        },
+        {
+          id: 12, topic: 'Local Tourism & Lao Cai (Du lịch địa phương)', title: 'Picture 12 - Young Tourism Ambassadors',
+          imageUrl: makeIllustrationSvg(12, 'Lao Cai Youth Ambassadors', 'Local Tourism & Lao Cai • Theme 06', '#0369a1', '#065f46'),
+          situation: 'International visitors in Bac Ha market want to learn about local cuisine and customs, but many local vendors cannot communicate in English.',
+          question: '1. State your viewpoint on the role of local youth as tourism ambassadors.\n2. Explain how friendly communication enhances visitors\' experiences.\n3. Propose practical initiatives where students can assist international tourists.'
+        }
+      ];
+      return items;
+    }
+
+    function createInitialPart3State() {
+      const teams = {};
+      const defaultNames = [
+        'Đội 01 - THPT Chuyên Lào Cai',
+        'Đội 02 - THPT Số 1 TP Lào Cai',
+        'Đội 03 - THPT Số 1 Sa Pa',
+        'Đội 04 - THPT Số 1 Bắc Hà',
+        'Đội 05 - THPT Số 1 Bảo Thắng',
+        'Đội 06 - THPT Số 1 Bát Xát',
+        'Đội 07 - THPT Số 1 Văn Bàn',
+        'Đội 08 - THPT Số 1 Mường Khương',
+        'Đội 09 - THPT Số 1 Si Ma Cai',
+        'Đội 10 - THPT DTNT Tỉnh'
+      ];
+      for (let i = 1; i <= 10; i++) {
+        teams[`TEAM_${i}`] = {
+          name: defaultNames[i - 1],
+          drawnPicId: null,
+          judgeScores: {} // { JUDGE_1: { c1, c2, c3, total }, ... }
+        };
+      }
+      return {
+        level: 'THPT',
+        activeTeamId: 'TEAM_1',
+        selectedPicId: null,
+        viewMode: 'DRAW_BOARD', // DRAW_BOARD | PRESENTING
+        timerPhase: 'IDLE', // IDLE | PREP | SPEAK | ENDED
+        timerEndAt: 0,
+        pictures: createDefault12Pictures(),
+        teams
+      };
+    }
+
+    let matchState = createInitialPart3State();
+    let currentUserRole = null;
+    let fbDb = null;
+    let serverTimeOffset = 0;
+    let soundEnabled = true;
+    let audioCtx = null;
+    let lastTickSec = -1;
+    let editingPicturesBuffer = [];
+    let currentEditingPicIndex = 0;
+
+    function getServerNow() { return Date.now() + serverTimeOffset; }
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      return audioCtx;
+    }
+    document.addEventListener('click', () => { getAudioCtx(); });
+
+    function playTone(freq, type = 'sine', duration = 0.25, delay = 0, vol = 0.24) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(vol, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    // Báo hiệu khi còn 10 giây theo đúng Thể lệ QĐ 1226
+    function playTenSecondsAlert() {
+      playTone(880, 'triangle', 0.18, 0, 0.32);
+      playTone(1174.66, 'triangle', 0.28, 0.16, 0.35);
+    }
+
+    // Hiệu lệnh hết giờ
+    function playTimeUpBell() {
+      playTone(523.25, 'sawtooth', 0.45, 0, 0.32);
+      playTone(392.00, 'sawtooth', 0.65, 0.18, 0.32);
+    }
+
+    function playDrawShuffleSound() {
+      playTone(440, 'sine', 0.1, 0, 0.2);
+      playTone(554.37, 'sine', 0.1, 0.08, 0.2);
+      playTone(659.25, 'sine', 0.18, 0.16, 0.24);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const btn = document.getElementById('btn-sound-toggle');
+      btn.innerHTML = soundEnabled
+        ? '<i data-lucide="volume-2" class="w-4 h-4"></i><span class="hidden md:inline" id="sound-status-text">Âm thanh: Bật</span>'
+        : '<i data-lucide="volume-x" class="w-4 h-4 text-slate-500"></i><span class="hidden md:inline text-slate-500" id="sound-status-text">Âm thanh: Tắt</span>';
+      if (window.lucide) lucide.createIcons();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initFirebaseIfConfigured();
+      if (window.lucide) lucide.createIcons();
+      setInterval(() => { if (currentUserRole) updateCountdownUI(); }, 100);
+    });
+
+    function pushStateUpdate(newState) {
+      matchState = newState;
+      if (fbDb) {
+        fbDb.ref(DB_ROOT_PATH).set(matchState);
+      } else {
+        renderAllUI();
+      }
+    }
+
+    function initFirebaseIfConfigured() {
+      const savedUrl = (localStorage.getItem('lc_firebase_url_custom') || '').trim();
+      const fbUrl = savedUrl || DEFAULT_FIREBASE_URL;
+      document.getElementById('input-firebase-url').value = fbUrl;
+      const dot = document.getElementById('sync-dot');
+      const text = document.getElementById('sync-text');
+
+      try {
+        if (!firebase.apps.length) firebase.initializeApp({ databaseURL: fbUrl });
+        fbDb = firebase.database();
+
+        fbDb.ref('.info/serverTimeOffset').on('value', (s) => { serverTimeOffset = s.val() || 0; });
+        fbDb.ref('.info/connected').on('value', (s) => {
+          if (s.val() === true) {
+            dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400';
+            text.innerText = 'Online • Đã kết nối Firebase';
+          } else {
+            dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+            text.innerText = 'Đang đồng bộ...';
+          }
+        });
+
+        fbDb.ref(DB_ROOT_PATH).on('value', (snap) => {
+          const val = snap.val();
+          if (val) {
+            matchState = val;
+            if (!Array.isArray(matchState.pictures)) {
+              matchState.pictures = Object.values(matchState.pictures || {});
+            }
+            renderAllUI();
+          } else {
+            fbDb.ref(DB_ROOT_PATH).set(matchState);
+          }
+        });
+      } catch (e) {
+        fbDb = null;
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+        text.innerText = 'Chế độ Offline (Local)';
+      }
+    }
+
+    // ==================== ĐĂNG NHẬP & PHÂN QUYỀN ====================
+    function quickDemoLogin(role) {
+      getAudioCtx();
+      enterArenaAs(role);
+    }
+
+    function handleLogin() {
+      getAudioCtx();
+      const role = document.getElementById('login-role-select').value;
+      const pin = document.getElementById('login-password-input').value.trim();
+      if (pin !== ROLE_PINS[role]) {
+        alert('Sai mã PIN phân quyền! Vui lòng kiểm tra lại.');
+        return;
+      }
+      enterArenaAs(role);
+    }
+
+    function enterArenaAs(role) {
+      currentUserRole = role;
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('arena-screen').classList.remove('hidden');
+
+      if (role === 'PROJECTOR') document.body.classList.add('stage-16x9');
+
+      const roleNames = {
+        ADMIN: 'MC / Ban Tổ Chức',
+        PROJECTOR: 'Màn Hình Chiếu LED',
+        TEAM_VIEW: 'Màn Hình Theo Dõi Đội Thi',
+        JUDGE_1: 'Giám Khảo 01',
+        JUDGE_2: 'Giám Khảo 02',
+        JUDGE_3: 'Giám Khảo 03',
+        JUDGE_4: 'Giám Khảo 04',
+        JUDGE_5: 'Giám Khảo 05'
+      };
+      document.getElementById('user-role-badge').classList.remove('hidden');
+      document.getElementById('user-role-badge').classList.add('flex');
+      document.getElementById('current-role-label').innerText = roleNames[role] || role;
+
+      document.getElementById('admin-control-panel').classList.toggle('hidden', role !== 'ADMIN');
+      document.getElementById('judge-scoring-panel').classList.toggle('hidden', !role.startsWith('JUDGE_'));
+
+      const showLedControls = (role === 'ADMIN' || role === 'PROJECTOR');
+      const btnLed = document.getElementById('btn-led-theme');
+      const quickBar = document.getElementById('led-quick-bar');
+      btnLed.classList.toggle('hidden', !showLedControls);
+      btnLed.classList.toggle('flex', showLedControls);
+      quickBar.classList.toggle('hidden', !showLedControls);
+
+      renderAllUI();
+      updateCountdownUI();
+    }
+
+    function logout() {
+      currentUserRole = null;
+      document.body.classList.remove('stage-16x9');
+      document.getElementById('arena-screen').classList.add('hidden');
+      document.getElementById('login-screen').classList.remove('hidden');
+      document.getElementById('user-role-badge').classList.add('hidden');
+    }
+
+    // ==================== ĐIỀU HÀNH MC: CHỌN ĐỘI, BỐC THĂM 12 TRANH & ĐỒNG HỒ KÉP ====================
+    function adminChangeLevel() {
+      if (currentUserRole !== 'ADMIN') return;
+      const nextState = JSON.parse(JSON.stringify(matchState));
+      nextState.level = document.getElementById('admin-level-select').value;
+      pushStateUpdate(nextState);
+    }
+
+    function adminSelectActiveTeam() {
+      if (currentUserRole !== 'ADMIN') return;
+      const teamId = document.getElementById('admin-active-team-select').value;
+      const nextState = JSON.parse(JSON.stringify(matchState));
+      nextState.activeTeamId = teamId;
+      const drawnPic = nextState.teams[teamId]?.drawnPicId || null;
+      nextState.selectedPicId = drawnPic;
+      nextState.viewMode = drawnPic ? 'PRESENTING' : 'DRAW_BOARD';
+      nextState.timerPhase = 'IDLE';
+      nextState.timerEndAt = 0;
+      pushStateUpdate(nextState);
+    }
+
+    function adminShowDrawBoard() {
+      if (currentUserRole !== 'ADMIN') return;
+      const nextState = JSON.parse(JSON.stringify(matchState));
+      nextState.viewMode = 'DRAW_BOARD';
+      pushStateUpdate(nextState);
+    }
+
+    function adminPickSpecificPicture(picId) {
+      if (currentUserRole !== 'ADMIN') return;
+      const pic = matchState.pictures.find(p => p.id === picId);
+      if (!pic || pic.usedByTeam) return;
+
+      const nextState = JSON.parse(JSON.stringify(matchState));
+      const targetPic = nextState.pictures.find(p => p.id === picId);
+      targetPic.usedByTeam = nextState.activeTeamId;
+      nextState.teams[nextState.activeTeamId].drawnPicId = picId;
+      nextState.selectedPicId = picId;
+      nextState.viewMode = 'PRESENTING';
+      nextState.timerPhase = 'IDLE';
+      nextState.timerEndAt = 0;
+      playDrawShuffleSound();
+      pushStateUpdate(nextState);
+    }
+
+    function adminRandomDrawPicture() {
+      if (currentUserRole !== 'ADMIN') return;
+      const available = matchState.pictures.filter(p => !p.usedByTeam);
+      if (available.length === 0) {
+        alert('Tất cả 12 tranh đã được bốc thăm hết!');
+        return;
+      }
+      if (matchState.teams[matchState.activeTeamId]?.drawnPicId) {
+        if (!confirm('Đội này đã bốc thăm 1 tranh rồi. Bạn có muốn bốc lại tranh khác cho đội này không?')) return;
+      }
+
+      // Hiệu ứng chạy đèn ngẫu nhiên trên bảng 12 thẻ trước khi chốt tranh
+      const nextStatePreview = JSON.parse(JSON.stringify(matchState));
+      nextStatePreview.viewMode = 'DRAW_BOARD';
+      pushStateUpdate(nextStatePreview);
+
+      let ticks = 0;
+      const maxTicks = 12;
+      const interval = setInterval(() => {
+        ticks++;
+        const randPic = available[Math.floor(Math.random() * available.length)];
+        document.querySelectorAll('.draw-card').forEach(el => el.classList.remove('draw-card-highlight'));
+        const cardEl = document.getElementById(`draw-card-${randPic.id}`);
+        if (cardEl) cardEl.classList.add('draw-card-highlight');
+        playTone(400 + ticks * 30, 'sine', 0.06, 0, 0.14);
+
+        if (ticks >= maxTicks) {
+          clearInterval(interval);
+          adminPickSpecificPicture(randPic.id);
+        }
+      }, 95);
+    }
+
+    function adminStartTimerPhase(phase) {
+      if (currentUserRole !== 'ADMIN') return;
+      if (!matchState.selectedPicId) {
+        alert('Vui lòng bốc thăm hoặc chọn 01 tranh tình huống trước khi bấm giờ!');
+        return;
+      }
+      const nextState = JSON.parse(JSON.stringify(matchState));
+      nextState.viewMode = 'PRESENTING';
+      nextState.timerPhase = phase; // 'PREP' (60s) hoặc 'SPEAK' (60s)
+      nextState.timerEndAt = getServerNow() + 60 * 1000;
+      lastTickSec = -1;
+      playTone(659.25, 'triangle', 0.2, 0, 0.25);
+      pushStateUpdate(nextState);
+    }
+
+    function adminStopTimerPhase() {
+      if (currentUserRole !== 'ADMIN') return;
+      const nextState = JSON.parse(JSON.stringify(matchState));
+      nextState.timerPhase = 'ENDED';
+      nextState.timerEndAt = 0;
+      pushStateUpdate(nextState);
+    }
+
+    function adminResetPart3() {
+      if (!confirm('Bạn có chắc chắn muốn đặt lại toàn bộ Phần 3 (mở lại 12 tranh & xóa điểm)?')) return;
+      const fresh = createInitialPart3State();
+      fresh.pictures = matchState.pictures.map(p => ({ ...p, usedByTeam: null }));
+      Object.keys(fresh.teams).forEach(k => {
+        if (matchState.teams[k]?.name) fresh.teams[k].name = matchState.teams[k].name;
+      });
+      pushStateUpdate(fresh);
+    }
+
+    // ==================== CHẤM ĐIỂM BAN GIÁM KHẢO (15 + 15 + 10 = 40 ĐIỂM) ====================
+    function recalcJudgeLiveTotal() {
+      const c1 = Math.min(15, Math.max(0, parseFloat(document.getElementById('judge-score-c1').value) || 0));
+      const c2 = Math.min(15, Math.max(0, parseFloat(document.getElementById('judge-score-c2').value) || 0));
+      const c3 = Math.min(10, Math.max(0, parseFloat(document.getElementById('judge-score-c3').value) || 0));
+      const total = (c1 + c2 + c3).toFixed(1);
+      document.getElementById('judge-my-total-display').innerText = `${total} / 40`;
+    }
+
+    function submitJudgeScore() {
+      if (!currentUserRole || !currentUserRole.startsWith('JUDGE_')) return;
+      const teamId = matchState.activeTeamId;
+      const c1 = Math.min(15, Math.max(0, parseFloat(document.getElementById('judge-score-c1').value) || 0));
+      const c2 = Math.min(15, Math.max(0, parseFloat(document.getElementById('judge-score-c2').value) || 0));
+      const c3 = Math.min(10, Math.max(0, parseFloat(document.getElementById('judge-score-c3').value) || 0));
+      const total = Number((c1 + c2 + c3).toFixed(2));
+
+      const payload = { c1, c2, c3, total, updatedAt: getServerNow() };
+      if (fbDb) {
+        fbDb.ref(`${DB_ROOT_PATH}/teams/${teamId}/judgeScores/${currentUserRole}`).set(payload);
+      } else {
+        if (!matchState.teams[teamId].judgeScores) matchState.teams[teamId].judgeScores = {};
+        matchState.teams[teamId].judgeScores[currentUserRole] = payload;
+        pushStateUpdate(matchState);
+      }
+      document.getElementById('judge-save-status').innerText = `✓ Đã gửi phiếu điểm (${total}đ) cho ${matchState.teams[teamId].name}!`;
+      playTone(783.99, 'sine', 0.2, 0, 0.22);
+    }
+
+    function computeTeamAverageScore(teamObj) {
+      const scoresObj = teamObj?.judgeScores || {};
+      const entries = Object.values(scoresObj);
+      if (entries.length === 0) return { avg: 0, count: 0 };
+      const sum = entries.reduce((acc, item) => acc + (Number(item.total) || 0), 0);
+      return { avg: Number((sum / entries.length).toFixed(2)), count: entries.length };
+    }
+
+    // ==================== CẬP NHẬT GIAO DIỆN & ĐỒNG HỒ ĐẾM NGƯỢC ====================
+    function renderAllUI() {
+      if (!currentUserRole) return;
+
+      const activeTeamId = matchState.activeTeamId || 'TEAM_1';
+      const activeTeam = matchState.teams[activeTeamId] || { name: activeTeamId };
+      const selectedPic = matchState.pictures.find(p => p.id === matchState.selectedPicId) || null;
+
+      // 1. Cập nhật Select Đội & Cấp học trên Bảng điều khiển MC
+      if (currentUserRole === 'ADMIN') {
+        document.getElementById('admin-level-select').value = matchState.level || 'THPT';
+        const teamSel = document.getElementById('admin-active-team-select');
+        teamSel.innerHTML = '';
+        for (let i = 1; i <= 10; i++) {
+          const tKey = `TEAM_${i}`;
+          const t = matchState.teams[tKey];
+          const doneTag = t?.drawnPicId ? ` [Tranh #${t.drawnPicId}]` : ' [Chưa bốc]';
+          const opt = document.createElement('option');
+          opt.value = tKey;
+          opt.innerText = `${t?.name || tKey}${doneTag}`;
+          if (tKey === activeTeamId) opt.selected = true;
+          teamSel.appendChild(opt);
+        }
+      }
+
+      // 2. Cập nhật Thanh Trạng Thái Sân Khấu
+      document.getElementById('stage-active-team-name').innerText = activeTeam.name;
+      document.getElementById('stage-picture-badge').innerText = selectedPic
+        ? `Tranh #${String(selectedPic.id).padStart(2, '0')} • ${selectedPic.topic.split('(')[0].trim()}`
+        : 'Chưa bốc thăm tranh';
+
+      const phaseBadge = document.getElementById('stage-phase-badge');
+      const phaseInst = document.getElementById('stage-phase-instruction');
+      if (matchState.timerPhase === 'PREP') {
+        phaseBadge.className = 'px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-black text-xs uppercase tracking-wider';
+        phaseBadge.innerText = 'PREPARATION • 01 PHÚT CHUẨN BỊ';
+        phaseInst.innerText = 'Đội thi thảo luận và ghi chú trên giấy do Ban Tổ chức cung cấp (Báo hiệu khi còn 10 giây).';
+      } else if (matchState.timerPhase === 'SPEAK') {
+        phaseBadge.className = 'px-3 py-1 rounded-lg bg-emerald-500 text-slate-950 font-black text-xs uppercase tracking-wider';
+        phaseBadge.innerText = 'PRESENTATION • 01 PHÚT TRÌNH BÀY';
+        phaseInst.innerText = 'Cả 02 thí sinh trong đội lần lượt trình bày với thời lượng tương đương (Dừng ngay khi hết giờ).';
+      } else if (matchState.timerPhase === 'ENDED') {
+        phaseBadge.className = 'px-3 py-1 rounded-lg bg-rose-600 text-white font-black text-xs uppercase tracking-wider';
+        phaseBadge.innerText = 'TIME IS UP • HẾT GIỜ TRÌNH BÀY';
+        phaseInst.innerText = 'Đã có hiệu lệnh hết giờ. Phần trình bày sau hiệu lệnh không được chấm điểm.';
+      } else {
+        phaseBadge.className = 'px-3 py-1 rounded-lg bg-sky-500 text-slate-950 font-black text-xs uppercase tracking-wider';
+        phaseBadge.innerText = selectedPic ? 'PICTURE SELECTED • MC ĐỌC ĐỀ 01 LẦN' : 'READY • CHỜ BỐC THĂM TRANH';
+        phaseInst.innerText = selectedPic
+          ? 'MC đọc tình huống và câu hỏi bằng tiếng Anh 01 lần trước khi bấm giờ 01 phút chuẩn bị.'
+          : 'MC mời đội thi lên sân khấu bốc thăm ngẫu nhiên 01 tranh tình huống.';
+      }
+
+      // 3. Hiển thị Bảng 12 Thẻ Bốc Thăm hoặc Màn Chiếu Tranh & Câu Hỏi
+      const showPresent = (matchState.viewMode === 'PRESENTING' && Boolean(selectedPic));
+      document.getElementById('draw-board-panel').classList.toggle('hidden', showPresent);
+      document.getElementById('stage-presentation-panel').classList.toggle('hidden', !showPresent);
+
+      const remainingCount = matchState.pictures.filter(p => !p.usedByTeam).length;
+      document.getElementById('remaining-pics-count').innerText = remainingCount;
+
+      const drawGrid = document.getElementById('draw-cards-grid');
+      drawGrid.innerHTML = '';
+      matchState.pictures.forEach((pic) => {
+        const isUsed = Boolean(pic.usedByTeam);
+        const usedTeamName = isUsed ? (matchState.teams[pic.usedByTeam]?.name || pic.usedByTeam) : '';
+        const card = document.createElement('div');
+        card.id = `draw-card-${pic.id}`;
+        card.className = `draw-card rounded-2xl p-4 flex flex-col justify-between min-h-[120px] ${
+          isUsed ? 'draw-card-used cursor-not-allowed' : `draw-card-available ${currentUserRole === 'ADMIN' ? 'cursor-pointer' : ''}`
+        }`;
+        if (!isUsed && currentUserRole === 'ADMIN') {
+          card.onclick = () => adminPickSpecificPicture(pic.id);
+        }
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="px-2.5 py-0.5 rounded-lg ${isUsed ? 'bg-slate-800 text-slate-400' : 'bg-amber-400 text-slate-950'} font-black text-xs">
+              TRANH #${String(pic.id).padStart(2, '0')}
+            </span>
+            ${isUsed
+              ? '<span class="text-[10px] font-bold text-rose-400 uppercase">Đã bốc</span>'
+              : '<span class="text-[10px] font-bold text-sky-200 uppercase">Sẵn sàng</span>'}
+          </div>
+          <div class="mt-3">
+            ${isUsed
+              ? `<p class="text-xs font-bold text-slate-300 truncate">${pic.title}</p><p class="text-[11px] text-amber-300/80 truncate mt-0.5">→ ${usedTeamName}</p>`
+              : `<p class="text-sm font-black text-white">BÍ MẬT • CHƯA MỞ</p><p class="text-[11px] text-sky-200 mt-0.5">${currentUserRole === 'ADMIN' ? 'Nhấn để chọn trực tiếp' : 'Chờ bốc thăm ngẫu nhiên'}</p>`}
+          </div>
+        `;
+        drawGrid.appendChild(card);
+      });
+
+      if (showPresent && selectedPic) {
+        document.getElementById('present-pic-number').innerText = `PICTURE #${String(selectedPic.id).padStart(2, '0')} • ${selectedPic.title}`;
+        document.getElementById('present-pic-topic').innerText = `Topic: ${selectedPic.topic}`;
+        document.getElementById('stage-picture-img').src = selectedPic.imageUrl;
+        document.getElementById('stage-situation-text').innerText = selectedPic.situation;
+        document.getElementById('stage-question-text').innerText = selectedPic.question;
+      }
+
+      // 4. Cập nhật Phiếu Chấm Điểm của Ban Giám Khảo
+      if (currentUserRole.startsWith('JUDGE_')) {
+        document.getElementById('judge-scoring-title').innerText = `Chấm điểm: ${activeTeam.name}`;
+        document.getElementById('judge-c1-desc').innerText = matchState.level === 'TH'
+          ? 'Cấp Tiểu học: Nêu lựa chọn, lý giải lựa chọn và liên hệ bản thân.'
+          : 'Cấp THCS/THPT: Nêu quan điểm, lý giải quan điểm và đề xuất giải pháp.';
+
+        const existing = activeTeam.judgeScores?.[currentUserRole];
+        if (existing && document.activeElement?.id?.startsWith('judge-score-') === false) {
+          document.getElementById('judge-score-c1').value = existing.c1 ?? 0;
+          document.getElementById('judge-score-c2').value = existing.c2 ?? 0;
+          document.getElementById('judge-score-c3').value = existing.c3 ?? 0;
+          recalcJudgeLiveTotal();
+        }
+      }
+
+      // 5. Cập nhật Bảng Xếp Hạng 10 Đội Thi (Trung bình điểm các Giám khảo)
+      const sbList = document.getElementById('scoreboard-list');
+      sbList.innerHTML = '';
+      const ranked = Object.entries(matchState.teams).map(([k, t]) => {
+        const res = computeTeamAverageScore(t);
+        return { key: k, name: t.name, avg: res.avg, count: res.count, drawnPicId: t.drawnPicId };
+      }).sort((a, b) => b.avg - a.avg);
+
+      ranked.forEach((item, idx) => {
+        const isCurrent = item.key === activeTeamId;
+        sbList.innerHTML += `
+          <div class="p-2.5 rounded-xl border flex items-center justify-between transition ${
+            isCurrent ? 'bg-indigo-950/90 border-amber-400 shadow-md' : 'bg-slate-950/80 border-slate-800'
+          }">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-full ${
+                idx === 0 ? 'bg-amber-400 text-slate-950' : (idx === 1 ? 'bg-slate-300 text-slate-950' : (idx === 2 ? 'bg-amber-700 text-white' : 'bg-slate-800 text-slate-300'))
+              } font-black text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+              <div class="truncate">
+                <span class="text-xs font-bold text-white block truncate">${item.name}</span>
+                <span class="text-[10px] text-slate-400 block">
+                  ${item.drawnPicId ? `Tranh #${item.drawnPicId}` : 'Chưa thi'} • ${item.count} phiếu BGK
+                </span>
+              </div>
+            </div>
+            <span class="mono font-black text-base text-emerald-400 shrink-0">${item.avg.toFixed(1)} đ</span>
+          </div>
+        `;
+      });
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function updateCountdownUI() {
+      const cdEl = document.getElementById('countdown-display');
+      const phaseLabel = document.getElementById('timer-phase-label');
+      const subLabel = document.getElementById('timer-alert-sub');
+      const box = document.getElementById('timer-box-container');
+      if (!cdEl) return;
+
+      if ((matchState.timerPhase === 'PREP' || matchState.timerPhase === 'SPEAK') && Number(matchState.timerEndAt) > 0) {
+        const remainMs = Number(matchState.timerEndAt) - getServerNow();
+        phaseLabel.innerText = matchState.timerPhase === 'PREP' ? 'CHUẨN BỊ (60S)' : 'TRÌNH BÀY (60S)';
+
+        if (remainMs <= 0) {
+          cdEl.innerText = '00:00';
+          cdEl.className = 'mono text-4xl md:text-5xl font-black text-rose-500';
+          box.className = 'flex items-center gap-3 bg-rose-950 px-5 py-3 rounded-2xl border-2 border-rose-500 shadow-inner';
+          subLabel.innerText = 'HẾT GIỜ!';
+
+          if (lastTickSec !== 0) {
+            lastTickSec = 0;
+            if (currentUserRole === 'PROJECTOR' || currentUserRole === 'ADMIN') playTimeUpBell();
+          }
+          if (currentUserRole === 'ADMIN') {
+            const nextState = JSON.parse(JSON.stringify(matchState));
+            nextState.timerPhase = 'ENDED';
+            nextState.timerEndAt = 0;
+            pushStateUpdate(nextState);
+          }
+        } else {
+          const sec = Math.ceil(remainMs / 1000);
+          const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+          const ss = String(sec % 60).padStart(2, '0');
+          cdEl.innerText = `${mm}:${ss}`;
+
+          if (sec !== lastTickSec) {
+            lastTickSec = sec;
+            // Báo hiệu đặc biệt khi còn đúng 10 giây theo đúng Thể lệ QĐ 1226
+            if (sec === 10 && (currentUserRole === 'PROJECTOR' || currentUserRole === 'ADMIN')) {
+              playTenSecondsAlert();
+            } else if (sec < 10 && sec >= 1 && (currentUserRole === 'PROJECTOR' || currentUserRole === 'ADMIN')) {
+              playTone(780, 'sine', 0.08, 0, 0.14);
+            }
+          }
+
+          if (sec <= 10) {
+            cdEl.className = 'mono text-4xl md:text-5xl font-black text-rose-400 animate-pulse';
+            box.className = 'flex items-center gap-3 bg-rose-950/90 px-5 py-3 rounded-2xl border-2 border-rose-400 shadow-lg';
+            subLabel.innerText = '⚠️ CÒN DƯỚI 10 GIÂY!';
+          } else {
+            cdEl.className = 'mono text-4xl md:text-5xl font-black text-amber-400';
+            box.className = 'flex items-center gap-3 bg-slate-950 px-5 py-3 rounded-2xl border-2 border-amber-400/70 shadow-inner';
+            subLabel.innerText = 'Báo hiệu ở 10s cuối';
+          }
+        }
+      } else {
+        lastTickSec = -1;
+        phaseLabel.innerText = matchState.timerPhase === 'ENDED' ? 'ĐÃ HẾT GIỜ' : 'SẴN SÀNG';
+        cdEl.innerText = matchState.timerPhase === 'ENDED' ? '00:00' : '01:00';
+        cdEl.className = `mono text-4xl md:text-5xl font-black ${matchState.timerPhase === 'ENDED' ? 'text-rose-500' : 'text-amber-400'}`;
+        box.className = 'flex items-center gap-3 bg-slate-950 px-5 py-3 rounded-2xl border-2 border-slate-700 shadow-inner';
+        subLabel.innerText = '01 phút chuẩn bị • 01 phút nói';
+      }
+    }
+
+    // ==================== MODAL QUẢN LÝ BỘ 12 TRANH & CÂU HỎI (THÊM ẢNH + TEXT) ====================
+    function openQuestionBankModal() {
+      editingPicturesBuffer = JSON.parse(JSON.stringify(matchState.pictures || []));
+      if (editingPicturesBuffer.length === 0) editingPicturesBuffer = createDefault12Pictures();
+      currentEditingPicIndex = 0;
+      renderQuestionBankEditor();
+      document.getElementById('question-bank-modal').classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    function closeQuestionBankModal() {
+      document.getElementById('question-bank-modal').classList.add('hidden');
+    }
+
+    function renderQuestionBankEditor() {
+      const tabsDiv = document.getElementById('modal-pic-tabs');
+      tabsDiv.innerHTML = '';
+      editingPicturesBuffer.forEach((p, idx) => {
+        const active = idx === currentEditingPicIndex;
+        const btn = document.createElement('button');
+        btn.className = `px-3 py-1.5 rounded-lg text-xs font-black transition ${
+          active ? 'bg-amber-500 text-slate-950 shadow' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+        }`;
+        btn.innerText = `Tranh ${String(idx + 1).padStart(2, '0')}`;
+        btn.onclick = () => {
+          syncCurrentEditingPicToBuffer();
+          currentEditingPicIndex = idx;
+          renderQuestionBankEditor();
+        };
+        tabsDiv.appendChild(btn);
+      });
+
+      const cur = editingPicturesBuffer[currentEditingPicIndex];
+      if (!cur) return;
+
+      document.getElementById('edit-pic-preview').src = cur.imageUrl || '';
+      document.getElementById('edit-pic-url').value = (cur.imageUrl && !cur.imageUrl.startsWith('data:image/svg')) ? cur.imageUrl : '';
+      document.getElementById('edit-pic-topic').value = cur.topic || 'Study & School Life (Học tập)';
+      document.getElementById('edit-pic-title').value = cur.title || '';
+      document.getElementById('edit-pic-situation').value = cur.situation || '';
+      document.getElementById('edit-pic-question').value = cur.question || '';
+      document.getElementById('btn-delete-pic').disabled = editingPicturesBuffer.length <= 1;
+    }
+
+    function syncCurrentEditingPicToBuffer() {
+      const cur = editingPicturesBuffer[currentEditingPicIndex];
+      if (!cur) return;
+      cur.topic = document.getElementById('edit-pic-topic').value;
+      cur.title = document.getElementById('edit-pic-title').value.trim() || `Picture ${String(currentEditingPicIndex + 1).padStart(2, '0')}`;
+      cur.situation = document.getElementById('edit-pic-situation').value.trim();
+      cur.question = document.getElementById('edit-pic-question').value.trim();
+    }
+
+    // Tự động nén ảnh khi giáo viên tải ảnh từ máy tính lên để lưu mượt mà trên Firebase
+    function handlePictureFileUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxW = 960;
+          const scale = img.width > maxW ? (maxW / img.width) : 1;
+          canvas.width = Math.round(img.width * scale);
+          canvas.height = Math.round(img.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+
+          editingPicturesBuffer[currentEditingPicIndex].imageUrl = compressedDataUrl;
+          document.getElementById('edit-pic-preview').src = compressedDataUrl;
+          document.getElementById('edit-pic-url').value = '';
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function onEditPicUrlInput() {
+      const url = document.getElementById('edit-pic-url').value.trim();
+      if (url) {
+        editingPicturesBuffer[currentEditingPicIndex].imageUrl = url;
+        document.getElementById('edit-pic-preview').src = url;
+      }
+    }
+
+    function addNewPictureItem() {
+      syncCurrentEditingPicToBuffer();
+      const nextNum = editingPicturesBuffer.length + 1;
+      editingPicturesBuffer.push({
+        id: nextNum,
+        topic: 'Local Tourism & Lao Cai (Du lịch địa phương)',
+        title: `Picture ${String(nextNum).padStart(2, '0')} - New Situation`,
+        imageUrl: makeIllustrationSvg(nextNum, `Situation #${nextNum}`, 'Upload image or paste URL below', '#1e3a8a', '#065f46'),
+        situation: 'Enter the English situation text here...',
+        question: '1. State your opinion / choice...\n2. Explain your reasons...\n3. Propose practical solutions / relate to yourself...',
+        usedByTeam: null
+      });
+      currentEditingPicIndex = editingPicturesBuffer.length - 1;
+      renderQuestionBankEditor();
+    }
+
+    function deleteCurrentEditingPicture() {
+      if (editingPicturesBuffer.length <= 1) return;
+      if (!confirm('Xóa tranh hiện tại khỏi danh sách?')) return;
+      editingPicturesBuffer.splice(currentEditingPicIndex, 1);
+      editingPicturesBuffer.forEach((p, idx) => { p.id = idx + 1; });
+      currentEditingPicIndex = Math.max(0, currentEditingPicIndex - 1);
+      renderQuestionBankEditor();
+    }
+
+    function resetDefault12Pictures() {
+      if (!confirm('Khôi phục lại bộ 12 tranh mẫu ban đầu?')) return;
+      editingPicturesBuffer = createDefault12Pictures();
+      currentEditingPicIndex = 0;
+      renderQuestionBankEditor();
+    }
+
+    function saveQuestionBankChanges() {
+      syncCurrentEditingPicToBuffer();
+      editingPicturesBuffer.forEach((p, idx) => { p.id = idx + 1; });
+      const nextState = JSON.parse(JSON.stringify(matchState));
+      nextState.pictures = editingPicturesBuffer;
+      pushStateUpdate(nextState);
+      closeQuestionBankModal();
+      alert('Đã lưu và đồng bộ bộ tranh tình huống lên tất cả các máy!');
+    }
+
+    // ==================== MODAL THỨ TỰ 10 ĐỘI THI ====================
+    function openTeamsOrderModal() {
+      const box = document.getElementById('teams-order-inputs');
+      box.innerHTML = '';
+      for (let i = 1; i <= 10; i++) {
+        const k = `TEAM_${i}`;
+        const name = matchState.teams[k]?.name || `Đội ${String(i).padStart(2, '0')}`;
+        box.innerHTML += `
+          <div class="p-2.5 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-2">
+            <span class="px-2 py-1 rounded bg-amber-500/20 text-amber-300 font-mono font-bold text-xs">Lượt ${String(i).padStart(2, '0')}</span>
+            <input type="text" id="team-order-inp-${k}" value="${name.replace(/"/g, '&quot;')}" class="flex-1 rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs font-bold text-white">
+          </div>
+        `;
+      }
+      document.getElementById('teams-order-modal').classList.remove('hidden');
+    }
+    function closeTeamsOrderModal() { document.getElementById('teams-order-modal').classList.add('hidden'); }
+    function saveTeamsOrder() {
+      const nextState = JSON.parse(JSON.stringify(matchState));
+      for (let i = 1; i <= 10; i++) {
+        const k = `TEAM_${i}`;
+        const val = document.getElementById(`team-order-inp-${k}`).value.trim();
+        if (val) nextState.teams[k].name = val;
+      }
+      pushStateUpdate(nextState);
+      closeTeamsOrderModal();
+    }
+
+    // ==================== XUẤT / NHẬP JSON & FIREBASE & LED ====================
+    function exportPart3JSON() {
+      const data = { level: matchState.level, pictures: matchState.pictures };
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `bo-12-tranh-phan3-${matchState.level}-laocai2026.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importPart3JSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed.pictures) || parsed.pictures.length === 0) {
+            alert('File JSON không hợp lệ!');
+            return;
+          }
+          const nextState = JSON.parse(JSON.stringify(matchState));
+          if (parsed.level) nextState.level = parsed.level;
+          nextState.pictures = parsed.pictures.map((p, idx) => ({
+            id: idx + 1,
+            topic: p.topic || 'General Topic',
+            title: p.title || `Picture ${idx + 1}`,
+            imageUrl: p.imageUrl || makeIllustrationSvg(idx + 1, `Picture #${idx + 1}`, '', '#1e3a8a', '#065f46'),
+            situation: p.situation || '',
+            question: p.question || '',
+            usedByTeam: null
+          }));
+          nextState.selectedPicId = null;
+          nextState.viewMode = 'DRAW_BOARD';
+          pushStateUpdate(nextState);
+          alert('Đã nạp bộ tranh từ file JSON thành công!');
+        } catch (err) {
+          alert('Lỗi đọc file JSON!');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openFirebaseModal() { document.getElementById('firebase-modal').classList.remove('hidden'); }
+    function closeFirebaseModal() { document.getElementById('firebase-modal').classList.add('hidden'); }
+    function saveFirebaseConfig() {
+      const val = document.getElementById('input-firebase-url').value.trim();
+      if (val) localStorage.setItem('lc_firebase_url_custom', val);
+      initFirebaseIfConfigured();
+      closeFirebaseModal();
+    }
+    function resetDefaultFirebaseUrl() {
+      localStorage.removeItem('lc_firebase_url_custom');
+      document.getElementById('input-firebase-url').value = DEFAULT_FIREBASE_URL;
+      initFirebaseIfConfigured();
+      closeFirebaseModal();
+    }
+
+    function toggleStage16x9Mode() {
+      document.body.classList.toggle('stage-16x9');
+    }
+    function openLedThemeModal() { document.getElementById('led-theme-modal').classList.remove('hidden'); }
+    function closeLedThemeModal() { document.getElementById('led-theme-modal').classList.add('hidden'); }
+    function applyLedPreset(name) {
+      const map = {
+        ROYAL_BLUE: { bg: '#0b2545', card: 'rgba(19, 49, 92, 0.88)', text: '#ffffff', accent: '#fde047' },
+        LAOCAI_FESTIVAL: { bg: '#450a0a', card: 'rgba(127, 29, 29, 0.88)', text: '#fffbeb', accent: '#fcd34d' },
+        DAYLIGHT_LIGHT: { bg: '#dbeafe', card: 'rgba(255, 255, 255, 0.94)', text: '#0f172a', accent: '#d97706' },
+        EMERALD_FANSIPAN: { bg: '#064e3b', card: 'rgba(6, 95, 70, 0.88)', text: '#ecfdf5', accent: '#fde047' }
+      };
+      const t = map[name] || map.ROYAL_BLUE;
+      const r = document.documentElement;
+      r.style.setProperty('--led-bg-color', t.bg);
+      r.style.setProperty('--led-card-bg', t.card);
+      r.style.setProperty('--led-text-main', t.text);
+      r.style.setProperty('--led-text-accent', t.accent);
+    }
+  </script>
+</body>
+</html>
